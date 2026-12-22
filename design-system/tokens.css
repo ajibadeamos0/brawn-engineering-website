@@ -1,0 +1,378 @@
+/* ==========================================================================
+   BRAWN ENGINEERING SERVICES LIMITED — DESIGN TOKENS
+   Source of truth: flier.jpg (topographic texture, navy/gold/white palette,
+   serif display + italic sans subheads + light sans body).
+   ========================================================================== */
+
+:root {
+  /* ---- COLOURS: navy family (sampled from flier.jpg) ---- */
+  --navy-950: #100746;   /* deepest shadow / footer */
+  --navy-900: #1A0F57;   /* section base */
+  --navy-800: #22156D;   /* panels */
+  --navy-700: #281B72;   /* primary flyer background */
+  --navy-600: #372D63;   /* muted surfaces */
+  --navy-line: #4B3AA8;  /* contour line highlight */
+
+  /* ---- COLOURS: gold / orange accents ---- */
+  --gold-500: #F3A71F;   /* primary accent (dominant flyer gold) */
+  --gold-400: #F9BE3B;   /* hover / bright accent */
+  --gold-300: #FCD85C;   /* badge highlight */
+  --gold-200: #F9D979;
+  --gold-100: #F6ECA4;   /* pale gold tint */
+  --orange-500: #F2AD12; /* hazard stripe orange */
+  --charcoal:  #23201F;  /* hazard stripe dark */
+
+  /* ---- NEUTRALS ---- */
+  --white: #FFFFFF;
+  --ink: #100746;        /* text on gold and on light surfaces */
+  --ink-60: rgba(16,7,70,.62);
+  --ink-40: rgba(16,7,70,.40);
+  --gold-700: #9A6200;   /* accessible gold for text on light surfaces */
+  --surface-ivory: #FAF7F0;
+  --surface-gold-wash: #F6ECA4;
+  --white-70: rgba(255,255,255,.70);
+  --white-45: rgba(255,255,255,.45);
+  --gold-15: rgba(243,167,31,.15);
+  --gold-30: rgba(243,167,31,.30);
+  --navy-70: rgba(16,7,70,.70);
+
+  /* ---- TYPOGRAPHY ---- */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Montserrat", Arial, Helvetica, sans-serif;
+  --font-script: "Dancing Script", cursive;
+
+  --fs-display-xl: clamp(3rem, 7vw, 6.5rem);
+  --fs-display-l:  clamp(2.5rem, 5vw, 4.5rem);
+  --fs-h1:         clamp(2.25rem, 4vw, 3.5rem);
+  --fs-h2:         clamp(1.75rem, 3vw, 2.75rem);
+  --fs-h3:         1.5rem;
+  --fs-subhead:    1.25rem;
+  --fs-body:       1rem;
+  --fs-small:      0.875rem;
+
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-xbold: 800;
+  --fw-black: 900;
+
+  --lh-tight: 1.05;
+  --lh-heading: 1.15;
+  --lh-body: 1.65;
+  --tracking-display: -0.02em;
+  --tracking-wide: 0.08em;
+
+  /* ---- SPACING (4px base) ---- */
+  --s-1: 0.25rem;  --s-2: 0.5rem;   --s-3: 0.75rem;  --s-4: 1rem;
+  --s-6: 1.5rem;   --s-8: 2rem;     --s-12: 3rem;    --s-16: 4rem;
+  --s-24: 6rem;    --s-32: 8rem;
+
+  /* ---- RADII ---- */
+  --radius-pill: 999px;
+  --radius-card: 16px;
+  --radius-sm: 8px;
+
+  /* ---- EFFECTS ---- */
+  --shadow-panel: 0 18px 50px rgba(8, 3, 46, .45);
+  --shadow-gold: 0 10px 30px rgba(243, 167, 31, .28);
+  --border-hairline: 1px solid var(--gold-30);
+
+  /* ---- TEXTURES ---- */
+  --texture-hero: url("./assets/topo-hero.svg");
+  --texture-tile: url("./assets/topo-tile.svg");
+}
+
+/* ==========================================================================
+   FOUNDATION
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--white);
+  background: var(--navy-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { max-width: 100%; display: block; }
+
+a { color: var(--gold-500); text-decoration: none; }
+a:hover { color: var(--gold-400); }
+
+::selection { background: var(--gold-500); color: var(--ink); }
+
+:focus-visible {
+  outline: 3px solid var(--gold-400);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   SURFACES — light sections must not inherit dark-background colours
+   ========================================================================== */
+
+.surface--light      { background: var(--white);             color: var(--ink); }
+.surface--ivory      { background: var(--surface-ivory);     color: var(--ink); }
+.surface--gold-wash  { background: var(--surface-gold-wash); color: var(--ink); }
+.surface--navy       { background: var(--navy-900);          color: var(--white); }
+.surface--navy-deep  { background: var(--navy-950);          color: var(--white); }
+
+/* Apply .on-light alongside any light surface class */
+.on-light h1, .on-light h2, .on-light h3, .on-light h4 { color: var(--ink); }
+.on-light p, .on-light li, .on-light .lead { color: var(--ink-60); }
+.on-light .eyebrow, .on-light .card__num, .on-light .gold-text { color: var(--gold-700); }
+.on-light .pill-label { background: var(--white); color: var(--ink); }
+.on-light .card {
+  background: var(--white);
+  border: 1px solid var(--ink-40);
+  box-shadow: 0 12px 32px rgba(16,7,70,.08);
+}
+.on-light .card p { color: var(--ink-60); }
+.on-light .btn--outline { color: var(--ink); border-color: var(--navy-700); }
+.on-light .btn--ghost { color: var(--ink); border-color: var(--ink-40); }
+.on-light a:not(.btn) { color: var(--gold-700); }
+.on-light .triangle-list li { color: var(--ink); }
+.on-light .triangle-list li::before { border-left-color: var(--gold-700); }
+.on-light .steps li::before { color: var(--gold-700); border-color: var(--ink-40); }
+.on-light .field input, .on-light .field select, .on-light .field textarea {
+  background: var(--white); border-color: var(--ink-40); color: var(--ink);
+}
+.on-light .field input::placeholder, .on-light .field textarea::placeholder { color: var(--ink-40); }
+.on-light .consent, .on-light .form__note { color: var(--ink-60); }
+.on-light .img-ph { background: var(--surface-ivory); border-color: var(--ink-40); color: var(--ink-60); }
+.on-light .img-ph__tag { background: var(--navy-900); color: var(--white); }
+.on-light .contact-list li { border-left-color: var(--gold-700); }
+.on-light .contact-list strong { color: var(--gold-700); }
+.on-light .contact-list a, .on-light .contact-list span { color: var(--ink); }
+.on-light .legal h2 { color: var(--ink); }
+.on-light .legal p, .on-light .legal li { color: var(--ink-60); }
+.on-light .legal a { color: var(--gold-700); }
+.on-light .map-ph { background: var(--white); border-color: var(--ink-40); color: var(--ink-60); }
+.on-light .service-block h3 .idx, .on-light .project-meta { color: var(--gold-700); }
+
+/* ==========================================================================
+   TYPE ROLES
+   ========================================================================== */
+
+.display-xl,
+.display-l,
+.h1,
+.h2 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-display);
+  margin: 0;
+}
+
+.display-xl { font-size: var(--fs-display-xl); }
+.display-l  { font-size: var(--fs-display-l); }
+.h1         { font-size: var(--fs-h1); }
+.h2         { font-size: var(--fs-h2); }
+
+/* Gold/white word alternation used in the flyer headline */
+.gold-text { color: var(--gold-500); }
+.white-text { color: var(--white); }
+
+.subhead {
+  font-family: var(--font-sans);
+  font-size: var(--fs-subhead);
+  font-weight: var(--fw-xbold);
+  font-style: italic;
+  color: var(--white);
+  margin: 0;
+}
+
+.script-accent {
+  font-family: var(--font-script);
+  color: var(--gold-300);
+}
+
+/* ==========================================================================
+   TEXTURE BACKGROUNDS
+   ========================================================================== */
+
+/* Full-bleed hero */
+.topo-hero {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--navy-700);
+  background-image: var(--texture-hero);
+  background-size: cover;
+  background-position: center;
+}
+.topo-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg,
+    rgba(16,7,70,.18) 0%,
+    rgba(16,7,70,.55) 62%,
+    var(--navy-900) 100%);
+}
+
+/* Repeating contour sections */
+.topo-section {
+  position: relative;
+  isolation: isolate;
+  background: var(--navy-900);
+}
+.topo-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--texture-tile);
+  background-size: 600px 600px;
+  opacity: .5;
+}
+
+/* Solid CTA band, mirrors the yellow strip in the flyer */
+.gold-band {
+  background: var(--gold-500);
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   COMPONENTS
+   ========================================================================== */
+
+/* Gold pill label — "Our Services:" treatment */
+.pill-label {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-weight: var(--fw-xbold);
+  font-style: italic;
+  font-size: var(--fs-subhead);
+  color: var(--white);
+  background: var(--navy-70);
+  border: 2px solid var(--gold-500);
+  border-radius: var(--radius-pill);
+  padding: var(--s-2) var(--s-8);
+}
+
+/* Triangle bullets — flyer service list */
+.triangle-list { list-style: none; padding: 0; margin: 0; }
+.triangle-list li {
+  position: relative;
+  padding-left: var(--s-8);
+  color: var(--white);
+  font-weight: var(--fw-light);
+  letter-spacing: .01em;
+}
+.triangle-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .62em;
+  width: 0;
+  height: 0;
+  border-top: .38em solid transparent;
+  border-bottom: .38em solid transparent;
+  border-left: .62em solid var(--gold-500);
+}
+
+/* Translucent contour panel */
+.glass-panel {
+  background: var(--navy-70);
+  border: var(--border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(6px);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 48px;
+  padding: var(--s-3) var(--s-8);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-small);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--primary {
+  background: var(--gold-500);
+  color: var(--ink);
+  box-shadow: var(--shadow-gold);
+}
+.btn--primary:hover { background: var(--gold-400); color: var(--ink); }
+.btn--outline {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid var(--gold-500);
+}
+.btn--outline:hover { background: var(--gold-15); color: var(--white); }
+.btn--ghost {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid var(--white-45);
+}
+
+/* Gold "100% Quality" seal */
+.seal {
+  width: 128px;
+  aspect-ratio: 1;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--gold-300), var(--gold-500) 70%);
+  box-shadow: 0 0 0 6px var(--gold-400), 0 12px 30px rgba(8,3,46,.4);
+  color: var(--ink);
+  font-weight: var(--fw-black);
+}
+.seal .seal__pct { font-size: 1.9rem; line-height: 1; }
+.seal .seal__word { font-family: var(--font-script); font-size: 1.4rem; }
+
+/* Hazard-stripe accent bar */
+.hazard-bar {
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: repeating-linear-gradient(
+    115deg,
+    var(--orange-500) 0 22px,
+    var(--charcoal) 22px 44px
+  );
+}
+
+/* ==========================================================================
+   MOTION
+   ========================================================================== */
+
+@keyframes topo-drift {
+  from { background-position: center; }
+  to   { background-position: 52% 48%; }
+}
+.topo-hero--animated { animation: topo-drift 24s ease-in-out infinite alternate; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .topo-hero--animated { animation: none; }
+  .btn { transition: none; }
+}
+
+/* ==========================================================================
+   LOGO USAGE
+   ========================================================================== */
+
+.logo { display: block; }
+.logo--dark-bg { content: url("./assets/brawn-logo-white.svg"); }
+.logo--light-bg { content: url("./assets/brawn-logo-blue.svg"); }
+/* Clear space = height of the "E" in ENGINEERING. Never recolour or stretch. */

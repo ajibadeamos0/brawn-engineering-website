@@ -1,0 +1,159 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brawn — Design System Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Montserrat:ital,wght@0,300;0,400;0,600;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css?v=2">
+<style>
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 var(--s-8); }
+  section { padding: var(--s-16) 0; }
+  .eyebrow { font-size: var(--fs-small); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-500); font-weight: var(--fw-bold); margin-bottom: var(--s-4); }
+  .lead { max-width: 46ch; color: var(--white-70); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap: var(--s-4); }
+  .swatch { border-radius: var(--radius-sm); overflow: hidden; border: var(--border-hairline); }
+  .swatch__fill { height: 76px; }
+  .swatch__meta { padding: var(--s-3); font-size: var(--fs-small); background: var(--navy-950); }
+  .swatch__meta b { display: block; color: var(--white); }
+  .swatch__meta span { color: var(--white-70); }
+  .type-row { border-bottom: 1px solid var(--gold-15); padding: var(--s-6) 0; }
+  .type-row p { margin: var(--s-2) 0 0; color: var(--white-70); }
+  .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: var(--s-6); align-items: start; }
+  .demo-card { padding: var(--s-8); }
+  .demo-card h3 { font-family: var(--font-display); font-weight: 700; margin: 0 0 var(--s-4); }
+  .seals { display: flex; align-items: center; gap: var(--s-12); flex-wrap: wrap; }
+  .strip { height: 64px; border-radius: var(--radius-sm); margin-top: var(--s-6); }
+  .logo-demo { padding: var(--s-8); border-radius: var(--radius-card); display: grid; place-items: center; min-height: 150px; }
+  .logo-demo img { width: 260px; }
+  .logo-dark { background: var(--navy-900); }
+  .logo-light { background: var(--white); }
+  .note { color: var(--gold-100); font-size: var(--fs-small); }
+</style>
+</head>
+<body>
+
+<!-- HERO: texture + type signature -->
+<header class="topo-hero topo-hero--animated" style="min-height:78vh; display:grid; align-items:center;">
+  <div class="wrap">
+    <img class="logo logo--dark-bg" alt="Brawn Engineering Services" style="width:220px; margin-bottom:var(--s-12);">
+    <p class="eyebrow">Design System · Phase 1 Preview</p>
+    <h1 class="display-xl" style="max-width:16ch;">
+      <span class="white-text">Engineering</span> <span class="gold-text">Reliable</span> <span class="white-text">Solutions.</span><br>
+      <span class="white-text">Building</span> <span class="gold-text">Lasting</span> <span class="white-text">Value.</span>
+    </h1>
+    <div style="display:flex; gap:var(--s-4); flex-wrap:wrap; margin-top:var(--s-8);">
+      <a class="btn btn--primary" href="#palette">Explore the system</a>
+      <a class="btn btn--outline" href="mailto:info@brawnengineering.com">Request a quote</a>
+    </div>
+  </div>
+</header>
+
+<div class="gold-band" style="padding:var(--s-4) 0;">
+  <div class="wrap" style="font-weight:var(--fw-bold); letter-spacing:.06em;">
+    Akure · Lagos · Nationwide &nbsp;—&nbsp; 08116981422 · 07042014406 · info@brawnengineering.com
+  </div>
+</div>
+
+<section class="surface--light on-light" style="padding:var(--s-12) 0;">
+  <div class="wrap">
+    <p class="eyebrow">Surface rhythm</p>
+    <h2 class="h2" style="max-width:24ch;">White sections carry the reading content. Colour is used with purpose.</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:var(--s-4); margin-top:var(--s-8);">
+      <div style="padding:var(--s-6); border:1px solid var(--ink-40); border-radius:var(--radius-sm);"><h3 style="font-family:var(--font-display); margin:0 0 var(--s-2);">Plain white</h3><p style="margin:0; color:var(--ink-60); font-weight:var(--fw-light);">Navy text, dark-gold emphasis on key words only.</p></div>
+      <div style="padding:var(--s-6); background:var(--surface-ivory); border:1px solid var(--ink-40); border-radius:var(--radius-sm);"><h3 style="font-family:var(--font-display); margin:0 0 var(--s-2);">Warm ivory</h3><p style="margin:0; color:var(--ink-60); font-weight:var(--fw-light);">A softer neutral for supporting content.</p></div>
+      <div style="padding:var(--s-6); background:var(--surface-gold-wash); border:1px solid var(--ink-40); border-radius:var(--radius-sm);"><h3 style="font-family:var(--font-display); margin:0 0 var(--s-2);">Pale gold wash</h3><p style="margin:0; color:var(--ink-60); font-weight:var(--fw-light);">A matching colour section with navy text.</p></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+<section id="palette">
+  <p class="eyebrow">01 — Palette</p>
+  <h2 class="h2">Navy. Gold. White.</h2>
+  <p class="lead">Sampled directly from flier.jpg. No other hues are permitted.</p>
+  <div class="swatches" style="margin-top:var(--s-8);">
+    <div class="swatch"><div class="swatch__fill" style="background:#100746"></div><div class="swatch__meta"><b>Navy 950</b><span>#100746</span></div></div>
+    <div class="swatch"><div class="swatch__fill" style="background:#1A0F57"></div><div class="swatch__meta"><b>Navy 900</b><span>#1A0F57</span></div></div>
+    <div class="swatch"><div class="swatch__fill" style="background:#22156D"></div><div class="swatch__meta"><b>Navy 800</b><span>#22156D</span></div></div>
+    <div class="swatch"><div class="swatch__fill" style="background:#281B72"></div><div class="swatch__meta"><b>Navy 700</b><span>#281B72</span></div></div>
+    <div class="swatch"><div class="swatch__fill" style="background:#4B3AA8"></div><div class="swatch__meta"><b>Navy line</b><span>#4B3AA8</span></div></div>
+    <div class="swatch"><div class="swatch__fill" style="background:#F3A71F"></div><div class="swatch__meta"><b>Gold 500</b><span>#F3A71F</span></div></div>
+    <div class="swatch"><div class="swatch__fill" style="background:#F9BE3B"></div><div class="swatch__meta"><b>Gold 400</b><span>#F9BE3B</span></div></div>
+    <div class="swatch"><div class="swatch__fill" style="background:#FCD85C"></div><div class="swatch__meta"><b>Gold 300</b><span>#FCD85C</span></div></div>
+    <div class="swatch"><div class="swatch__fill" style="background:#F6ECA4"></div><div class="swatch__meta"><b>Gold 100</b><span>#F6ECA4</span></div></div>
+    <div class="swatch"><div class="swatch__fill" style="background:#F2AD12"></div><div class="swatch__meta"><b>Orange 500</b><span>#F2AD12</span></div></div>
+    <div class="swatch"><div class="swatch__fill" style="background:#23201F"></div><div class="swatch__meta"><b>Charcoal</b><span>#23201F</span></div></div>
+    <div class="swatch"><div class="swatch__fill" style="background:#FFFFFF"></div><div class="swatch__meta" style="color:#100746"><b>White</b><span>#FFFFFF</span></div></div>
+  </div>
+  <div class="strip hazard-bar"></div>
+  <p class="note">Hazard-stripe divider — orange/charcoal, used sparingly.</p>
+</section>
+
+<section class="topo-section" style="border-radius:var(--radius-card); padding-left:var(--s-8); padding-right:var(--s-8);">
+  <p class="eyebrow">02 — Texture</p>
+  <h2 class="h2">Contours with depth.</h2>
+  <p class="lead">The flyer's topographic pattern, rebuilt in vector with layered lines,
+  glow, vignette and a seamless companion tile. Scroll sections use the tile at low opacity.</p>
+</section>
+
+<section>
+  <p class="eyebrow">03 — Typography</p>
+  <h2 class="h2">Display serif. Italic sans. Light sans.</h2>
+  <div style="margin-top:var(--s-8);">
+    <div class="type-row"><p class="eyebrow" style="margin:0">Display / Fraunces 700</p><div class="display-l"><span class="gold-text">Engineering</span> <span class="white-text">Reliable Solutions.</span></div></div>
+    <div class="type-row"><p class="eyebrow" style="margin:0">Subhead / Montserrat 800 italic</p><p class="subhead" style="font-size:1.75rem;">Our Services:</p></div>
+    <div class="type-row"><p class="eyebrow" style="margin:0">Body / Montserrat 300–400</p><p style="font-weight:var(--fw-light); font-size:1.125rem;">Design and construction of swimming pools, plumbing works and maintenance, mechanical design and procurement.</p></div>
+    <div class="type-row"><p class="eyebrow" style="margin:0">Script accent / Dancing Script 700</p><p class="script-accent" style="font-size:2rem;">Quality</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">04 — Components</p>
+  <h2 class="h2">Reusable building blocks.</h2>
+  <div class="demo-grid" style="margin-top:var(--s-8);">
+    <div class="glass-panel demo-card">
+      <span class="pill-label">Our Services:</span>
+      <ul class="triangle-list" style="margin-top:var(--s-6); line-height:2;">
+        <li>Design and construction of swimming pools</li>
+        <li>Plumbing works and maintenance</li>
+        <li>Mechanical design and procurement</li>
+      </ul>
+    </div>
+    <div class="glass-panel demo-card">
+      <h3>Call to action</h3>
+      <p class="lead" style="font-size:var(--fs-small);">Every page ends with a clear next step.</p>
+      <div style="display:flex; gap:var(--s-3); flex-wrap:wrap; margin-top:var(--s-6);">
+        <a class="btn btn--primary" href="#">Request a quote</a>
+        <a class="btn btn--outline" href="#">WhatsApp us</a>
+        <a class="btn btn--ghost" href="#">See projects</a>
+      </div>
+    </div>
+    <div class="glass-panel demo-card">
+      <h3>Quality seal</h3>
+      <div class="seals">
+        <div class="seal"><div class="seal__pct">100%</div><div class="seal__word">Quality</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">05 — Logo</p>
+  <h2 class="h2">One mark, two contexts.</h2>
+  <div class="demo-grid" style="margin-top:var(--s-8);">
+    <div class="logo-demo logo-dark"><img src="assets/brawn-logo-white.svg" alt="White Brawn logo on dark"></div>
+    <div class="logo-demo logo-light"><img src="assets/brawn-logo-blue.svg" alt="Blue Brawn logo on light"></div>
+  </div>
+  <p class="note" style="margin-top:var(--s-4);">Clear space = height of the "E" in ENGINEERING. Never recolour or stretch.</p>
+</section>
+
+</main>
+<footer style="background:var(--navy-950); padding:var(--s-8) 0; text-align:center; color:var(--white-70); font-size:var(--fs-small);">
+  Brawn Engineering Services Limited · Design System v1.0 · Phase 1 preview
+</footer>
+</body>
+</html>

@@ -1,0 +1,108 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a Quote — Brawn Engineering Services Ltd</title>
+<meta name="description" content="Tell us about your project. Brawn provides engineering designs, quotations and project execution across Nigeria.">
+<link rel="canonical" href="https://brawnengineering.com/quote">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://brawnengineering.com/quote">
+<meta property="og:title" content="Request a Quote — Brawn Engineering Services Ltd">
+<meta property="og:description" content="Tell us about your project. Brawn provides engineering designs, quotations and project execution across Nigeria.">
+<meta property="og:image" content="https://brawnengineering.com/assets/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Montserrat:ital,wght@0,300;0,400;0,600;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" aria-label="Brawn Engineering Services — home"><img class="site-header__logo" src="assets/brawn-logo-white.svg" alt="Brawn Engineering Services"></a>
+    <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav" id="primary-nav">
+      <ul class="nav__links">
+        <li><a href="/">Home</a></li><li><a href="/about">About Us</a></li>
+        <li><a href="/services">Our Services</a></li><li><a href="/projects">Our Projects</a></li>
+        <li><a href="/team">Our Team</a></li><li><a href="/contact">Contact Us</a></li>
+      </ul>
+      <a class="btn btn--primary nav__cta" href="/quote">Request a Quote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero hero--compact hero--solid">
+    <div class="container hero__inner">
+      <p class="eyebrow">Request a Quote</p>
+      <h1 class="display-l"><span class="gold-text">Tell us</span> <span class="white-text">about your project.</span></h1>
+      <p class="lead">Share a few details and our engineering team will review your requirements, prepare the necessary designs or drawings where required, and get back to you with the next steps and a quotation.</p>
+    </div>
+  </section>
+
+  <section class="section surface--light on-light">
+    <div class="container grid grid--2" style="align-items:start;">
+      <div class="stack">
+        <h2 class="h2">What happens next?</h2>
+        <ol class="steps">
+          <li>We review your enquiry and clarify requirements.</li>
+          <li>Site inspection and technical assessment where needed.</li>
+          <li>Designs, drawings and a quotation are prepared.</li>
+          <li>Approval, mobilisation and project execution.</li>
+        </ol>
+        <div class="card">
+          <h3>Prefer to talk?</h3>
+          <p>Call or WhatsApp our engineering team directly.</p>
+          <div style="display:flex; gap:var(--s-3); flex-wrap:wrap; margin-top:var(--s-4);">
+            <a class="btn btn--outline" href="tel:+2348116981422">Call 08116981422</a>
+            <a class="btn btn--outline" href="https://wa.me/2348116981422" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <form class="card form" data-enquiry-form method="post" action="/api/enquiry">
+        <input type="hidden" name="type" value="quote">
+        <div class="form__row">
+          <div class="field"><label for="name">Full name *</label><input id="name" name="name" type="text" required placeholder="Your name"></div>
+          <div class="field"><label for="org">Organisation / company</label><input id="org" name="org" type="text" placeholder="Optional"></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" required placeholder="you@example.com"></div>
+          <div class="field"><label for="phone">Phone / WhatsApp number *</label><input id="phone" name="phone" type="tel" required placeholder="080..."></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><label for="service">Service required *</label><select id="service" name="service" required><option value="">Select a service</option><option>Mechanical & Plumbing Engineering</option><option>MEP Design & Building Services</option><option>Swimming Pool Construction</option><option>Water Treatment Systems</option><option>Biodigester & Wastewater Systems</option><option>Engineering Design & Construction</option><option>Not sure yet</option></select></div>
+          <div class="field"><label for="ptype">Project type *</label><select id="ptype" name="ptype" required><option value="">Select project type</option><option>Residential</option><option>Commercial</option><option>Industrial</option><option>Other</option></select></div>
+        </div>
+        <div class="field"><label for="location">Project location (town/state) *</label><input id="location" name="location" type="text" required placeholder="e.g. Akure, Ondo State"></div>
+        <div class="field"><label for="desc">Project description *</label><textarea id="desc" name="desc" required placeholder="Tell us what you need — scope, size, timeline and any drawings you already have."></textarea></div>
+        <div class="form__row">
+          <div class="field"><label for="contact-method">Preferred contact method *</label><select id="contact-method" name="contact-method" required><option>Phone</option><option>WhatsApp</option><option>Email</option></select></div>
+          <div class="field"><label for="attachment">Attachment (optional)</label><input id="attachment" name="attachment" type="file"></div>
+        </div>
+        <label class="consent"><input type="checkbox" required> <span>I agree to the processing of my details as described in the <a href="/privacy-policy" target="_blank">Privacy Policy</a>. *</span></label>
+        <button class="btn btn--primary" type="submit">Send Enquiry</button>
+        <p class="form__note" data-form-note role="status" hidden>Thank you — your enquiry has been received. Our team will contact you shortly.</p>
+        
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div><img src="assets/brawn-logo-white.svg" alt="Brawn Engineering Services" style="width:200px; margin-bottom:var(--s-6);"><p>Engineering reliable solutions. Building lasting value.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="/about">About Us</a></li><li><a href="/services">Our Services</a></li><li><a href="/projects">Our Projects</a></li><li><a href="/team">Our Team</a></li><li><a href="/quote">Request a Quote</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="tel:+2348116981422">08116981422</a></li><li><a href="tel:+23407042014406">07042014406</a></li><li><a href="mailto:info@brawnengineering.com">info@brawnengineering.com</a></li><li><a href="https://www.tiktok.com/@adebrown380" target="_blank" rel="noopener">TikTok: @adebrown380</a></li><li>Akure · Lagos · Nationwide</li></ul></div>
+  </div>
+  <div class="container site-footer__bottom"><span>© <span data-year>2026</span> Brawn Engineering Services Limited. All rights reserved.</span><span><a href="/privacy-policy">Privacy Policy</a></span></div>
+</footer>
+
+<div class="fab"><a class="fab__call" href="tel:+2348116981422" aria-label="Call">☎</a><a class="fab__wa" href="https://wa.me/2348116981422" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a></div>
+<script src="assets/site.js"></script>
+<script src="assets/form.js"></script>
+</body>
+</html>

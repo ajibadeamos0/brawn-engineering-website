@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#100746"/><stop offset="1" stop-color="#281B72"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g fill="none" stroke="#4B3AA8" stroke-opacity="0.35" stroke-width="2">
+    <path d="M-50,120 C180,20 320,220 560,110 C800,0 980,180 1250,80"/>
+    <path d="M-40,170 C190,70 330,270 570,160 C810,50 990,230 1260,130"/>
+    <path d="M-30,220 C200,120 340,320 580,210 C820,100 1000,280 1270,180"/>
+    <path d="M-20,500 C210,400 350,600 590,490 C830,380 1010,560 1280,460"/>
+    <path d="M-10,550 C220,450 360,650 600,540 C840,430 1020,610 1290,510"/>
+  </g>
+  <rect x="0" y="0" width="1200" height="10" fill="#F3A71F"/>
+  <text x="80" y="250" font-family="Georgia, serif" font-size="118" font-weight="700" fill="#FFFFFF">BRAWN</text>
+  <text x="80" y="330" font-family="Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="6" fill="#F3A71F">ENGINEERING SERVICES LIMITED</text>
+  <text x="80" y="410" font-family="Georgia, serif" font-size="44" fill="#FFFFFF">Engineering <tspan fill="#F3A71F">Reliable</tspan> Solutions.</text>
+  <text x="80" y="470" font-family="Georgia, serif" font-size="44" fill="#FFFFFF">Building <tspan fill="#F3A71F">Lasting</tspan> Value.</text>
+  <text x="80" y="570" font-family="Arial, sans-serif" font-size="26" fill="#F6ECA4">Akure · Lagos · Nationwide &nbsp;|&nbsp; 08116981422 · 07042014406</text>
+</svg>

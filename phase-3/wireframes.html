@@ -1,0 +1,140 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brawn — Wireframes (all pages)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9e9ec; color: #222; font: 14px/1.5 Arial, sans-serif; padding: 32px; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  .sub { color: #666; margin-bottom: 28px; }
+  .wf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 24px; }
+  .wf { background: #fff; border: 1px solid #c9c9d0; border-radius: 8px; padding: 12px; }
+  .wf h2 { font-size: 14px; margin: 0 0 10px; letter-spacing: .06em; text-transform: uppercase; color: #444; }
+  .frame { border: 1px solid #bbb; background: #fafafa; padding: 8px; display: grid; gap: 6px; }
+  .bar { background: #c9c9d0; height: 22px; border-radius: 3px; }
+  .bar.dark { background: #8d8d99; }
+  .hero { background: #b9b9c4; min-height: 120px; display: grid; align-content: center; gap: 8px; padding: 14px; border-radius: 3px; }
+  .hero span { display: block; background: #8d8d99; height: 12px; border-radius: 2px; }
+  .hero span.long { width: 85%; } .hero span.mid { width: 60%; } .hero span.btn { width: 96px; background: #6f6f7d; }
+  .cols { display: grid; gap: 6px; }
+  .cols.two { grid-template-columns: 1fr 1fr; } .cols.three { grid-template-columns: repeat(3, 1fr); }
+  .box { background: #d5d5dc; min-height: 62px; border: 1px solid #bbb; border-radius: 3px; padding: 8px; }
+  .box.dark { background: #8d8d99; min-height: 40px; }
+  .lines { display: grid; gap: 4px; }
+  .lines i { display: block; height: 7px; background: #c9c9d0; border-radius: 2px; }
+  .lines i.w90 { width: 90%; } .lines i.w70 { width: 70%; } .lines i.w50 { width: 50%; }
+  .cta { background: #e0c98f; min-height: 48px; border-radius: 3px; display: grid; place-items: center; color: #6b5a2e; font-weight: bold; font-size: 11px; }
+  .footer { background: #8d8d99; min-height: 54px; border-radius: 3px; }
+  .label { font-size: 10px; color: #777; text-transform: uppercase; letter-spacing: .08em; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<h1>Brawn Engineering Services Limited — Wireframes</h1>
+<p class="sub">Phase 3 · low-fidelity layout approval view. High-fidelity designs are in the HTML pages alongside this file.</p>
+
+<div class="wf-grid">
+
+  <!-- HOME -->
+  <div class="wf"><h2>1 · Home</h2>
+    <div class="frame">
+      <div class="bar dark">Header + logo + nav + quote button</div>
+      <div class="hero"><span class="long"></span><span class="mid"></span><span class="btn"></span><span class="btn"></span></div>
+      <div class="bar">Gold contact strip</div>
+      <div class="label">Services overview</div><div class="cols three"><div class="box"><div class="lines"><i class="w90"></i><i class="w70"></i></div></div><div class="box"><div class="lines"><i class="w90"></i><i class="w70"></i></div></div><div class="box"><div class="lines"><i class="w90"></i><i class="w70"></i></div></div></div>
+      <div class="label">Why Brawn / process</div><div class="cols two"><div class="box"><div class="lines"><i class="w90"></i><i class="w70"></i><i class="w50"></i></div></div><div class="box"><div class="lines"><i class="w90"></i><i class="w70"></i><i class="w50"></i></div></div></div>
+      <div class="label">Projects teaser</div><div class="cols three"><div class="box dark"></div><div class="box dark"></div><div class="box dark"></div></div>
+      <div class="cta">Gold CTA band</div><div class="footer"></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="wf"><h2>2 · About Us</h2>
+    <div class="frame">
+      <div class="bar dark">Header</div>
+      <div class="hero" style="min-height:90px"><span class="long"></span><span class="mid"></span></div>
+      <div class="label">Who we are</div><div class="cols two"><div class="box"><div class="lines"><i class="w90"></i><i class="w70"></i></div></div><div class="box"><div class="lines"><i class="w90"></i><i class="w70"></i><i class="w50"></i></div></div></div>
+      <div class="label">Mission / Vision / Strengths</div><div class="cols three"><div class="box"></div><div class="box"></div><div class="box"></div></div>
+      <div class="label">Values</div><div class="cols three"><div class="box"></div><div class="box"></div><div class="box"></div></div>
+      <div class="cta">Gold CTA band</div><div class="footer"></div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <div class="wf"><h2>3 · Our Services</h2>
+    <div class="frame">
+      <div class="bar dark">Header</div>
+      <div class="hero" style="min-height:90px"><span class="long"></span><span class="mid"></span></div>
+      <div class="label">A–F service blocks (each: heading + two-column bullet list)</div>
+      <div class="box"><div class="lines"><i class="w90"></i><i class="w70"></i><i class="w90"></i><i class="w50"></i></div></div>
+      <div class="box"><div class="lines"><i class="w90"></i><i class="w70"></i><i class="w90"></i><i class="w50"></i></div></div>
+      <div class="box"><div class="lines"><i class="w90"></i><i class="w70"></i><i class="w90"></i><i class="w50"></i></div></div>
+      <div class="box"><div class="lines"><i class="w90"></i><i class="w70"></i></div></div>
+      <div class="box"><div class="lines"><i class="w90"></i><i class="w70"></i></div></div>
+      <div class="box"><div class="lines"><i class="w90"></i><i class="w70"></i></div></div>
+      <div class="cta">Gold CTA band</div><div class="footer"></div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="wf"><h2>4 · Our Projects</h2>
+    <div class="frame">
+      <div class="bar dark">Header</div>
+      <div class="hero" style="min-height:80px"><span class="long"></span><span class="mid"></span></div>
+      <div class="label">Filter controls (category)</div><div class="bar"></div>
+      <div class="cols three"><div class="box"><div class="box dark" style="min-height:44px"></div><div class="lines" style="margin-top:6px"><i class="w90"></i><i class="w70"></i></div></div><div class="box"><div class="box dark" style="min-height:44px"></div><div class="lines" style="margin-top:6px"><i class="w90"></i><i class="w70"></i></div></div><div class="box"><div class="box dark" style="min-height:44px"></div><div class="lines" style="margin-top:6px"><i class="w90"></i><i class="w70"></i></div></div></div>
+      <div class="cols three"><div class="box"></div><div class="box"></div><div class="box"></div></div>
+      <div class="cta">Gold CTA band</div><div class="footer"></div>
+    </div>
+  </div>
+
+  <!-- TEAM -->
+  <div class="wf"><h2>5 · Our Team</h2>
+    <div class="frame">
+      <div class="bar dark">Header</div>
+      <div class="hero" style="min-height:80px"><span class="long"></span></div>
+      <div class="cols three"><div class="box" style="text-align:center"><div class="box dark" style="width:42px;height:42px;border-radius:50%;margin:0 auto 6px"></div><div class="lines"><i class="w70"></i><i class="w90"></i></div></div><div class="box" style="text-align:center"><div class="box dark" style="width:42px;height:42px;border-radius:50%;margin:0 auto 6px"></div><div class="lines"><i class="w70"></i><i class="w90"></i></div></div><div class="box" style="text-align:center"><div class="box dark" style="width:42px;height:42px;border-radius:50%;margin:0 auto 6px"></div><div class="lines"><i class="w70"></i><i class="w90"></i></div></div></div>
+      <div class="cols three"><div class="box"></div><div class="box"></div><div class="box"></div></div>
+      <div class="cta">Gold CTA band</div><div class="footer"></div>
+    </div>
+  </div>
+
+  <!-- QUOTE -->
+  <div class="wf"><h2>6 · Request a Quote</h2>
+    <div class="frame">
+      <div class="bar dark">Header</div>
+      <div class="hero" style="min-height:80px"><span class="long"></span></div>
+      <div class="cols two">
+        <div class="box"><div class="lines"><i class="w90"></i><i class="w70"></i><i class="w50"></i></div><div class="bar" style="margin-top:10px">Call / WhatsApp</div></div>
+        <div class="box"><div class="label">Form fields</div><div class="bar"></div><div class="bar"></div><div class="cols two"><div class="bar"></div><div class="bar"></div></div><div class="cols two"><div class="bar"></div><div class="bar"></div></div><div class="box dark" style="min-height:80px"></div><div class="bar"></div><div class="bar" style="background:#e0c98f">Send Enquiry</div></div>
+      </div>
+      <div class="footer"></div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="wf"><h2>7 · Contact Us</h2>
+    <div class="frame">
+      <div class="bar dark">Header</div>
+      <div class="hero" style="min-height:80px"><span class="long"></span></div>
+      <div class="cols two"><div class="box"><div class="lines"><i class="w90"></i><i class="w70"></i><i class="w90"></i><i class="w50"></i></div></div><div class="box"><div class="bar"></div><div class="bar"></div><div class="box dark" style="min-height:60px"></div><div class="bar" style="background:#e0c98f">Send</div></div></div>
+      <div class="label">Google Map embed</div><div class="box dark" style="min-height:70px">[map]</div>
+      <div class="footer"></div>
+    </div>
+  </div>
+
+  <!-- PRIVACY -->
+  <div class="wf"><h2>8 · Privacy Policy</h2>
+    <div class="frame">
+      <div class="bar dark">Header</div>
+      <div class="hero" style="min-height:70px"><span class="long"></span></div>
+      <div class="box"><div class="lines"><i class="w90"></i><i class="w90"></i><i class="w70"></i><i class="w90"></i><i class="w50"></i></div></div>
+      <div class="box"><div class="lines"><i class="w90"></i><i class="w70"></i><i class="w90"></i></div></div>
+      <div class="footer"></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

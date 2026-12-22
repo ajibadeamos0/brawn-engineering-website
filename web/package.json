@@ -1,0 +1,13 @@
+{
+  "name": "brawn-engineering-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Brawn Engineering Services Limited — corporate website",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  }
+}
