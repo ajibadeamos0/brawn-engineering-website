@@ -72,8 +72,10 @@ subhead `1.25rem` · body `1rem / 1.65` · small `0.875rem`.
 - Subheads/pill labels: Montserrat 800 *italic*, sentence case with colon.
 - Body: Montserrat 400 for readability (300 only for large decorative lines).
 - **Accent rule:** gold is used on *individual key words only* (e.g. "Reliable", "Lasting"),
-  placed where the emphasis belongs in the sentence. Do **not** colour the trailing half of a
-  sentence gold — that reads as an AI artefact. Gold text on light surfaces uses `--gold-700`.
+  placed where the emphasis belongs in the sentence, and **only on dark navy backgrounds**.
+  Do **not** colour the trailing half of a sentence gold — that reads as an AI artefact.
+- **Never place orange/gold text on a white or light surface** — all text on light surfaces
+  is near-black navy (`--ink`). Gold remains for borders, bullets, buttons and stripes.
 - Never centre body paragraphs; left-align for readability.
 
 ---
@@ -101,8 +103,13 @@ Pages alternate between:
 Use `.on-light` on any light surface so text, cards, pills, bullets, inputs and links switch
 to their light-surface variants automatically.
 
-**Layering rule:** where texture is used, it always sits behind a gradient/scrim so white
-and gold text keeps strong contrast. Never place texture over light/gold surfaces.
+**Layering rule:** every blue/navy surface (all heroes, `.surface--navy`, footer) carries
+the contour texture beneath a gradient scrim so white and gold text keeps strong contrast.
+White, ivory, pale-gold and solid gold-band surfaces stay plain — never textured.
+
+**Layout rules:** header uses a 3-column grid so the menu is centred and the quote button
+sits at the right with generous padding; hero content aligns exactly with the header/footer
+container (no right drift); floating WhatsApp and call actions use real SVG icons.
 
 ---
 

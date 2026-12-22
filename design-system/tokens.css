@@ -121,13 +121,24 @@ a:hover { color: var(--gold-400); }
 .surface--light      { background: var(--white);             color: var(--ink); }
 .surface--ivory      { background: var(--surface-ivory);     color: var(--ink); }
 .surface--gold-wash  { background: var(--surface-gold-wash); color: var(--ink); }
-.surface--navy       { background: var(--navy-900);          color: var(--white); }
-.surface--navy-deep  { background: var(--navy-950);          color: var(--white); }
+/* Blue/navy surfaces always carry the contour texture beneath them */
+.surface--navy {
+  background-color: var(--navy-900);
+  background-image: linear-gradient(180deg, rgba(16,7,70,.32), rgba(16,7,70,.58)), var(--texture-tile);
+  background-size: auto, 600px 600px;
+  color: var(--white);
+}
+.surface--navy-deep {
+  background-color: var(--navy-950);
+  background-image: linear-gradient(180deg, rgba(8,3,46,.35), rgba(8,3,46,.6)), var(--texture-tile);
+  background-size: auto, 600px 600px;
+  color: var(--white);
+}
 
-/* Apply .on-light alongside any light surface class */
+/* Light surfaces: never orange text — all text is near-black navy (--ink) */
 .on-light h1, .on-light h2, .on-light h3, .on-light h4 { color: var(--ink); }
 .on-light p, .on-light li, .on-light .lead { color: var(--ink-60); }
-.on-light .eyebrow, .on-light .card__num, .on-light .gold-text { color: var(--gold-700); }
+.on-light .eyebrow, .on-light .card__num, .on-light .gold-text { color: var(--ink); }
 .on-light .pill-label { background: var(--white); color: var(--ink); }
 .on-light .card {
   background: var(--white);
@@ -137,10 +148,10 @@ a:hover { color: var(--gold-400); }
 .on-light .card p { color: var(--ink-60); }
 .on-light .btn--outline { color: var(--ink); border-color: var(--navy-700); }
 .on-light .btn--ghost { color: var(--ink); border-color: var(--ink-40); }
-.on-light a:not(.btn) { color: var(--gold-700); }
+.on-light a:not(.btn) { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .on-light .triangle-list li { color: var(--ink); }
-.on-light .triangle-list li::before { border-left-color: var(--gold-700); }
-.on-light .steps li::before { color: var(--gold-700); border-color: var(--ink-40); }
+.on-light .triangle-list li::before { border-left-color: var(--gold-500); }
+.on-light .steps li::before { color: var(--ink); border-color: var(--ink-40); }
 .on-light .field input, .on-light .field select, .on-light .field textarea {
   background: var(--white); border-color: var(--ink-40); color: var(--ink);
 }
@@ -148,14 +159,14 @@ a:hover { color: var(--gold-400); }
 .on-light .consent, .on-light .form__note { color: var(--ink-60); }
 .on-light .img-ph { background: var(--surface-ivory); border-color: var(--ink-40); color: var(--ink-60); }
 .on-light .img-ph__tag { background: var(--navy-900); color: var(--white); }
-.on-light .contact-list li { border-left-color: var(--gold-700); }
-.on-light .contact-list strong { color: var(--gold-700); }
+.on-light .contact-list li { border-left-color: var(--gold-500); }
+.on-light .contact-list strong { color: var(--ink); }
 .on-light .contact-list a, .on-light .contact-list span { color: var(--ink); }
 .on-light .legal h2 { color: var(--ink); }
 .on-light .legal p, .on-light .legal li { color: var(--ink-60); }
-.on-light .legal a { color: var(--gold-700); }
+.on-light .legal a { color: var(--ink); }
 .on-light .map-ph { background: var(--white); border-color: var(--ink-40); color: var(--ink-60); }
-.on-light .service-block h3 .idx, .on-light .project-meta { color: var(--gold-700); }
+.on-light .service-block h3 .idx, .on-light .project-meta { color: var(--ink); }
 
 /* ==========================================================================
    TYPE ROLES
@@ -303,6 +314,7 @@ a:hover { color: var(--gold-400); }
   font-size: var(--fs-small);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
+  white-space: nowrap;
   cursor: pointer;
   transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
 }
