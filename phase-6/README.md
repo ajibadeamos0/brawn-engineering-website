@@ -5,10 +5,14 @@
 | Item | Value |
 |---|---|
 | GitHub repository | https://github.com/ajibadeamos0/brawn-engineering-website |
-| Vercel project | `espandio/brawn-engineering-website` |
+| Vercel project | `espandio/brawn-engineering-website` (Root Directory: `web`) |
 | Live production URL | https://brawn-engineering-website.vercel.app |
 | Custom domain attached | `brawnengineering.com` (DNS pending — see below) |
 | Deployment inspection | https://vercel.com/espandio/brawn-engineering-website |
+
+> **404 fix:** after the first Git push, Vercel built from `.` instead of `web`, producing a
+> `NOT_FOUND` page. The project's Root Directory was corrected to `web` and a fresh
+> production deployment was aliased to `brawn-engineering-website.vercel.app`.
 
 Deployment protection (Vercel Authentication) was **disabled** so the site is public.
 Environment variables were added as Production Secrets in Vercel. The Resend key is stored
@@ -24,8 +28,9 @@ only in Vercel and in gitignored `web/.env.local`; it was never committed.
 | Clean URLs (`/about`, `/services`, `/request-a-quote`, etc.) | all 200 |
 | `robots.txt`, `sitemap.xml`, SVG assets | 200 |
 | Unknown route | custom branded 404 page served |
-| Live quote submission | `200 {"ok":true,"whatsapp":"skipped"}` — email delivered via Resend |
+| Live quote submission | `200 {"ok":true,"whatsapp":"skipped"}` — branded HTML email delivered via Resend |
 | Deployment Protection | disabled — public access works |
+| Email template | table-based branded HTML in navy/gold with inline styles, escaped inputs and plain-text fallback |
 
 ---
 
@@ -50,16 +55,24 @@ Once verified, Vercel issues the SSL certificate automatically.
 
 ---
 
-## 📧 Email delivery note
+## 📧 Email sender & template
 
-Resend's test sender (`onboarding@resend.dev`) can only deliver to the account email, so the
-production `ENQUIRY_TO_EMAIL` is currently `ajibadeamos0@gmail.com` — live tests succeeded.
+- **From name:** `BRAWN ENGINEERING`.
+- **To:** `info@brawnengineering.com` (as requested).
+- **Template:** branded HTML email — navy header with gold bar, BRAWN wordmark and tagline,
+  structured enquiry details table, highlighted message block, WhatsApp reply button, and
+  company footer. A plain-text version is included for compatibility.
+- **Interim fallback:** Resend's send-only API key cannot verify domains, and its test sender
+  (`onboarding@resend.dev`) only delivers to the account email. So `ENQUIRY_FALLBACK_EMAIL`
+  is set to `ajibadeamos0@gmail.com` and is used automatically when a delivery to
+  `info@brawnengineering.com` is blocked — live tests succeeded.
 
-To send to `info@brawnengineering.com`:
-1. In Resend → Domains, verify `brawnengineering.com` and add the SPF/DKIM records shown.
-2. In Vercel → Environment Variables, change:
-   - `ENQUIRY_FROM_EMAIL` → `Brawn Website <website@brawnengineering.com>`
+To complete production sender setup:
+1. In Resend → Domains, add `brawnengineering.com` and apply the SPF/DKIM records shown.
+2. In Vercel → Environment Variables, set:
+   - `ENQUIRY_FROM_EMAIL` → `BRAWN ENGINEERING <info@brawnengineering.com>`
    - `ENQUIRY_TO_EMAIL` → `info@brawnengineering.com`
+   - `ENQUIRY_FALLBACK_EMAIL` → *(can be removed once verified)*
 3. Redeploy with `vercel --prod`.
 
 ---
