@@ -1,102 +1,103 @@
 # Phase 6 — Launch & Handover
 
-**Status:** everything that can be prepared locally is complete. Actual deployment requires
-your Vercel login/authorisation.
+## ✅ Deployed
 
----
-
-## 1. Deploy to Vercel
-
-```bash
-cd web
-npm i -g vercel        # once
-vercel login
-vercel link            # link to a new/existing project; set Root Directory = web
-vercel --prod
-```
-
-Vercel settings:
-- **Root Directory:** `web`
-- **Build Command:** *(leave empty)*
-- **Output Directory:** *(leave empty)*
-- **Node version:** 18 or newer (uses built-in `fetch`)
-
-Environment variables — add under **Settings → Environment Variables** (Production):
-
-| Variable | Value |
+| Item | Value |
 |---|---|
-| `RESEND_API_KEY` | your Resend key (already in local `.env.local`, never commit it) |
-| `ENQUIRY_FROM_EMAIL` | `Brawn Website <onboarding@resend.dev>` for testing; after domain verification, `Brawn Website <website@brawnengineering.com>` |
-| `ENQUIRY_TO_EMAIL` | test: account email; production: `info@brawnengineering.com` |
-| `WHATSAPP_ACCESS_TOKEN` | *(omit — not used at launch)* |
-| `WHATSAPP_PHONE_NUMBER_ID` | *(omit — not used at launch)* |
-| `WHATSAPP_TO_NUMBER` | *(optional, defaults to `2348116981422`)* |
+| GitHub repository | https://github.com/ajibadeamos0/brawn-engineering-website |
+| Vercel project | `espandio/brawn-engineering-website` |
+| Live production URL | https://brawn-engineering-website.vercel.app |
+| Custom domain attached | `brawnengineering.com` (DNS pending — see below) |
+| Deployment inspection | https://vercel.com/espandio/brawn-engineering-website |
 
-Domain:
-1. Add `brawnengineering.com` and `www.brawnengineering.com` in **Settings → Domains**.
-2. Apply the DNS records Vercel provides at your registrar.
-3. Verify `brawnengineering.com` in **Resend → Domains** (SPF/DKIM) so email can be sent to
-   `info@brawnengineering.com`. Then update `ENQUIRY_FROM_EMAIL` / `ENQUIRY_TO_EMAIL` and
-   redeploy.
-
-Analytics:
-- Enable **Vercel Web Analytics** in the project dashboard (cookieless, no banner needed).
-  No code changes are required.
+Deployment protection (Vercel Authentication) was **disabled** so the site is public.
+Environment variables were added as Production Secrets in Vercel. The Resend key is stored
+only in Vercel and in gitignored `web/.env.local`; it was never committed.
 
 ---
 
-## 2. Post-launch test checklist
+## 🔎 Live verification completed
 
-- [ ] Homepage, all 7 pages and `/privacy-policy` load over HTTPS with no console errors.
-- [ ] Mobile hamburger menu opens/closes; floating call and WhatsApp buttons work.
-- [ ] Submit a test quote → email arrives; confirm success message on screen.
-- [ ] Submit a test contact message → email arrives.
-- [ ] Confirm the confirmation message invites WhatsApp follow-up (expected fallback).
-- [ ] Try an invalid email → form shows validation/error state.
-- [ ] Check `/robots.txt`, `/sitemap.xml`, favicon and custom 404 page.
-- [ ] Confirm TikTok link on Contact page and in footer points to `@adebrown380`.
+| Check | Result |
+|---|---|
+| Homepage and all 7 pages + Privacy Policy | HTTP 200 |
+| Clean URLs (`/about`, `/services`, `/request-a-quote`, etc.) | all 200 |
+| `robots.txt`, `sitemap.xml`, SVG assets | 200 |
+| Unknown route | custom branded 404 page served |
+| Live quote submission | `200 {"ok":true,"whatsapp":"skipped"}` — email delivered via Resend |
+| Deployment Protection | disabled — public access works |
 
 ---
 
-## 3. Handover — where to make future changes
+## ⚠️ Action required: DNS for `brawnengineering.com`
+
+The domain is attached to the Vercel project but its current nameservers point elsewhere
+(`ns1/ns2.hosting.businessidentity.llc`). At your DNS provider, apply **either**:
+
+**Option A — point nameservers to Vercel (recommended):**
+- `ns1.vercel-dns.com`
+- `ns2.vercel-dns.com`
+
+**Option B — keep current nameservers and add A records:**
+- `@` → `216.198.79.1`
+- `@` → `64.29.17.1`
+
+Then add a `www` CNAME → `cname.vercel-dns.com`, and run:
+```bash
+vercel domains verify brawnengineering.com
+```
+Once verified, Vercel issues the SSL certificate automatically.
+
+---
+
+## 📧 Email delivery note
+
+Resend's test sender (`onboarding@resend.dev`) can only deliver to the account email, so the
+production `ENQUIRY_TO_EMAIL` is currently `ajibadeamos0@gmail.com` — live tests succeeded.
+
+To send to `info@brawnengineering.com`:
+1. In Resend → Domains, verify `brawnengineering.com` and add the SPF/DKIM records shown.
+2. In Vercel → Environment Variables, change:
+   - `ENQUIRY_FROM_EMAIL` → `Brawn Website <website@brawnengineering.com>`
+   - `ENQUIRY_TO_EMAIL` → `info@brawnengineering.com`
+3. Redeploy with `vercel --prod`.
+
+---
+
+## Analytics, WhatsApp and privacy
+
+- **WhatsApp:** automatic server notifications are not configured (no Cloud API token).
+  The site's click-to-chat WhatsApp buttons work normally; submissions confirm with a
+  WhatsApp follow-up invitation.
+- **Analytics:** Vercel Web Analytics is recommended — enable it in the Vercel dashboard
+  (cookieless, no consent banner required).
+- **Privacy Policy:** retention period confirmed — 24 months for enquiries, 5 years for
+  project records.
+
+---
+
+## 🗂️ Handover — where to make changes
 
 | Need | File |
 |---|---|
-| Brand colours, type, surfaces, components | `design-system/tokens.css` and `DESIGN_SYSTEM.md` |
-| Page copy | `phase-2/COPY_DECK.md` → update HTML in `web/` |
-| Page layouts | `web/assets/site.css`; page files in `web/*.html` |
-| Contact details / TikTok | `web/contact.html` and the footer block in every page |
-| Registration number, address, hours, team, projects | Add to the relevant HTML; any element with `data-awaiting` stays hidden until that attribute is removed |
-| Form behaviour | `web/assets/form.js` and `web/api/enquiry.js` |
-| Secrets | `web/.env.local` locally; Vercel dashboard in production — **never commit keys** |
-| Privacy Policy text | `web/privacy-policy.html` (and `phase-2/privacy-policy.md`) |
+| Brand colours, type, surfaces | `design-system/tokens.css`, `DESIGN_SYSTEM.md` |
+| Page copy | `phase-2/COPY_DECK.md`, then HTML in `web/` |
+| Layouts/components | `web/assets/site.css` |
+| Contact details / TikTok | `web/contact.html` and the footer in every page |
+| Registration number, address, hours, team, projects | Add to relevant HTML; `data-awaiting` keeps elements hidden until removed |
+| Form behaviour | `web/assets/form.js`, `web/api/enquiry.js` |
+| Secrets | Vercel dashboard; `web/.env.local` locally — never commit |
 
-To add real projects later: replace the notice in `web/projects.html` and the teaser on
-`web/index.html` with project cards using the `.card.project-card` pattern from
-`phase-3/assets/site.css`. Use real photos only.
-
-To add team members later: replace the notice in `web/team.html` with `.card` profile cards
-using `.img-ph--avatar` until real photos exist.
+To redeploy after edits: `cd web && vercel --prod` (or push to `main` for a Git deployment).
 
 ---
 
-## 4. Known limitations (v1)
+## Known limitations (v1)
 
-- No automatic WhatsApp notification until a WhatsApp Cloud API token is configured.
+- No automatic WhatsApp notification until a Cloud API token is configured.
 - Attachments are recorded by filename only; files are not uploaded/stored.
 - Rate limiting is per serverless instance, not global.
-- Content still pending from you: registration number, office address, working hours, team
-  profiles, real project photos/details, and confirmation of the Privacy Policy retention
-  period (24 months enquiries / 5 years project records).
+- Content still pending: registration number, office address, working hours, team profiles
+  and real project photos/details.
 
----
-
-## 5. What was delivered
-
-Seven-page website + Privacy Policy, enhanced vector topographic texture, navy/gold/white
-design system, responsive layouts, click-to-call and WhatsApp integration, TikTok link,
-email enquiry delivery, SEO/social metadata, accessibility features, custom 404, sitemap and
-robots file, and full deployment documentation.
-
-From inception through to launch-ready handover — all phases complete except the final
-Vercel deploy action, which needs your authorisation.
+Project delivered from inception through live deployment and handover.

@@ -61,6 +61,8 @@
 - WhatsApp Cloud API not used — server notifications are skipped by design; the site's
   click-to-chat WhatsApp links remain fully functional.
 - Vercel Web Analytics recommended but must be switched on in the Vercel dashboard.
+- Privacy Policy retention period confirmed by the client: 24 months (enquiries) / 5 years
+  (project records).
 
 ## Outstanding before launch
 
@@ -68,7 +70,7 @@
 2. **Content still to supply** — registration number, office address, working hours, team
    profiles and real project photos/details.
 3. **Analytics toggle** in the Vercel dashboard (recommended).
-4. **Privacy retention period** — confirm or amend the default I set.
+4. ~~Privacy retention period~~ — confirmed (24 months / 5 years).
 
 ---
 

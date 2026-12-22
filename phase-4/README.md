@@ -118,8 +118,12 @@ later enhancement.
   plus click-to-chat WhatsApp and a confirmation message inviting WhatsApp follow-up.
 - **Analytics:** recommended Vercel Web Analytics (cookieless, no consent banner). It is
   enabled in the Vercel dashboard, not in code; no analytics script has been added.
-- **Still pending:** Resend domain verification + DNS for Vercel, registration number, office
-  address, working hours, team and project assets.
+- **Deployed:** GitHub repo created, Vercel project deployed and verified live; domain added
+  to Vercel but DNS records still need to be applied at the registrar. Resend domain
+  verification is also still pending, so production email currently goes to the Resend
+  account address.
+- **Still pending:** DNS for Vercel, Resend domain verification, registration number, office
+  address, working hours, team and project assets. See `phase-6/README.md`.
 
 ---
 
