@@ -165,6 +165,7 @@ a:hover { color: var(--gold-400); }
 .on-light .legal h2 { color: var(--ink); }
 .on-light .legal p, .on-light .legal li { color: var(--ink-60); }
 .on-light .legal a { color: var(--ink); }
+.on-light figcaption { color: var(--ink-60); }
 .on-light .map-ph { background: var(--white); border-color: var(--ink-40); color: var(--ink-60); }
 .on-light .service-block h3 .idx, .on-light .project-meta { color: var(--ink); }
 

@@ -105,6 +105,15 @@ To redeploy after edits: `cd web && vercel --prod` (or push to `main` for a Git 
 
 ---
 
+## Illustrative imagery and copy style
+
+- Professional stock images from Pexels are linked by URL (not downloaded) on Home, Services,
+  Projects, About and Team. Every image has descriptive `alt` text and an "Illustrative stock
+  image" caption so visitors know they are placeholders. Replace the URLs with real Brawn
+  project photos when available.
+- Style rule: no em dashes anywhere on the website or in future copy. Use commas, colons or
+  simple hyphens instead.
+
 ## Known limitations (v1)
 
 - No automatic WhatsApp notification until a Cloud API token is configured.
