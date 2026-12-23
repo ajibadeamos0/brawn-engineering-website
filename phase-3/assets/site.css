@@ -23,7 +23,7 @@
 .section--topo { isolation: isolate; }
 .section--topo .container { position: relative; z-index: 1; }
 .center { text-align: center; }
-.lead { max-width: 60ch; color: var(--white-70); font-weight: var(--fw-light); }
+.lead { max-width: 60ch; color: var(--white-70); font-weight: var(--fw-medium); }
 .eyebrow {
   font-size: var(--fs-small);
   letter-spacing: .18em;
@@ -131,13 +131,14 @@
 }
 
 /* Homepage hero: balanced two-column layout with a framed company image */
-.hero--home { min-height: 82vh; }
+.hero--home { min-height: auto; padding: var(--s-12) 0 var(--s-16); }
 .hero--home .container {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
-  gap: var(--s-16);
-  align-items: center;
+  gap: var(--s-12);
+  align-items: start;
 }
+.hero--home .hero__inner { padding-top: var(--s-2); }
 .hero--home h1 {
   font-size: clamp(2.1rem, 3.6vw, 3.6rem);
   line-height: 1.12;
@@ -190,7 +191,7 @@
 }
 .hero-frame img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: center 28%;
   display: block;

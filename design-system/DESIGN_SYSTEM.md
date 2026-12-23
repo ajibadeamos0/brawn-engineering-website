@@ -14,10 +14,11 @@ taken from the content-strategy PDF** — that document is treated as text-only.
 | **Colour combination** | Deep navy / indigo + gold-orange + white, with black-orange hazard stripes | All pages, all components, no other accent colours |
 | **Typography** | Chunky serif display headline, heavy italic sans pill label, light sans body | Consistent type roles across every page |
 
-The texture has been rebuilt to match the flyer's exact fingerprint / flowing-ridge pattern:
-dense, organic, non-crossing wavy lines generated from a stream function with distributed
-small eddies, in dark navy (`#0B0440`) over the navy base (`#281B72`). It is denser and more
-uniform than the earlier sparse contour-island version.
+The texture is a single-colour, non-crossing dense contour field generated from one smooth
+scalar field via marching squares, stroked only in dark navy (`#0B0440`) over the navy base
+(`#281B72`). Lines never cross and never vary in colour, and the spacing is tight enough that
+no plain blue patch appears. The same pattern is used in both `topo-hero.svg` and
+`topo-tile.svg` so heroes, navy sections and footer match exactly.
 
 ---
 
@@ -71,7 +72,8 @@ subhead `1.25rem` · body `1rem / 1.65` · small `0.875rem`.
 **Rules**
 - Headlines: serif, weight 700, tight leading (1.05), slight negative tracking.
 - Subheads/pill labels: Montserrat 800 *italic*, sentence case with colon.
-- Body: Montserrat 400 for readability (300 only for large decorative lines).
+- Body: Montserrat 400 for readability; descriptive `.lead` paragraphs use Montserrat 500
+  (medium) so they remain light in feel but slightly bolder and easier to read.
 - **Accent rule:** gold is used on *individual key words only* (e.g. "Reliable", "Lasting"),
   placed where the emphasis belongs in the sentence, and **only on dark navy backgrounds**.
   Do **not** colour the trailing half of a sentence gold — that reads as an AI artefact.
