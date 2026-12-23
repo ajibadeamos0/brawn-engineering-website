@@ -14,9 +14,10 @@ taken from the content-strategy PDF** — that document is treated as text-only.
 | **Colour combination** | Deep navy / indigo + gold-orange + white, with black-orange hazard stripes | All pages, all components, no other accent colours |
 | **Typography** | Chunky serif display headline, heavy italic sans pill label, light sans body | Consistent type roles across every page |
 
-The texture has been **improved** rather than copied flat: layered contour sets with depth
-variation, two radial glow layers, a vignette, gold-tinted accent contours, and a separately
-generated seamless tile with authentic marching-squares contour lines.
+The texture has been rebuilt to match the flyer's exact fingerprint / flowing-ridge pattern:
+dense, organic, non-crossing wavy lines generated from a stream function with distributed
+small eddies, in dark navy (`#0B0440`) over the navy base (`#281B72`). It is denser and more
+uniform than the earlier sparse contour-island version.
 
 ---
 
@@ -84,8 +85,8 @@ subhead `1.25rem` · body `1rem / 1.65` · small `0.875rem`.
 
 | File | Dimensions | Use |
 |---|---|---|
-| `assets/topo-hero.svg` | 1600 × 900 | Hero background on selected pages only (Home, Services, Projects). Layered contours + glow + vignette. `background-size: cover`. Animate 24s drift (respect `prefers-reduced-motion`). |
-| `assets/topo-tile.svg` | 600 × 600 | Seamless contour tile — used sparingly, never as the default page background. |
+| `assets/topo-hero.svg` | 1600 × 900 | Dense flyer-matched flowing ridge pattern used in all heroes, especially the Home hero. `background-size: cover`. |
+| `assets/topo-tile.svg` | 600 × 600 | Same dense pattern for navy sections and footer. |
 
 **Background rhythm (revised):** the texture is an accent, not a universal background.
 Pages alternate between:
@@ -107,9 +108,12 @@ to their light-surface variants automatically.
 the contour texture beneath a gradient scrim so white and gold text keeps strong contrast.
 White, ivory, pale-gold and solid gold-band surfaces stay plain — never textured.
 
-**Layout rules:** header uses a 3-column grid so the menu is centred and the quote button
-sits at the right with generous padding; hero content aligns exactly with the header/footer
-container (no right drift); floating WhatsApp and call actions use real SVG icons.
+**Layout rules:** compact header (70px tall, 118px logo, 38px quote button) with a 3-column
+grid so the menu is centred with generous spacing between links; hero content aligns exactly
+with the header/footer container; Home hero uses a two-column layout with a smaller headline
+and a blueprint-style framed company image on the right; service cards have aligned media,
+titles and bottom-aligned links with readable 0.95rem descriptions; floating WhatsApp and
+call actions use real SVG icons.
 
 ---
 

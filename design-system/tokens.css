@@ -145,6 +145,7 @@ a:hover { color: var(--gold-400); }
   border: 1px solid var(--ink-40);
   box-shadow: 0 12px 32px rgba(16,7,70,.08);
 }
+.on-light .card h3 { color: var(--ink); }
 .on-light .card p { color: var(--ink-60); }
 .on-light .btn--outline { color: var(--ink); border-color: var(--navy-700); }
 .on-light .btn--ghost { color: var(--ink); border-color: var(--ink-40); }
