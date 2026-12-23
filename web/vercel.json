@@ -6,6 +6,7 @@
     { "source": "/projects", "destination": "/projects.html" },
     { "source": "/team", "destination": "/team.html" },
     { "source": "/request-a-quote", "destination": "/quote.html" },
+    { "source": "/quote", "destination": "/quote.html" },
     { "source": "/contact", "destination": "/contact.html" },
     { "source": "/privacy-policy", "destination": "/privacy-policy.html" }
   ],
