@@ -224,7 +224,7 @@
   background: var(--white);
 }
 .about-media img { aspect-ratio: 21 / 9; }
-.illustrative-gallery .media img { aspect-ratio: 4 / 3; }
+.photo-gallery .media img { aspect-ratio: 4 / 3; }
 .service-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: var(--s-8); align-items: start; }
 .service-figure { margin: 0; }
 .service-figure img {
