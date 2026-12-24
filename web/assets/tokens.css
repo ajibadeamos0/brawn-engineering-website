@@ -80,8 +80,8 @@
   --border-hairline: 1px solid var(--gold-30);
 
   /* ---- TEXTURES ---- */
-  --texture-hero: url("./topo-hero.svg");
-  --texture-tile: url("./topo-tile.svg");
+  --texture-hero: url("./flyer-hero.svg?v=2");
+  --texture-tile: url("./flyer-tile.svg?v=2");
 }
 
 /* ==========================================================================
