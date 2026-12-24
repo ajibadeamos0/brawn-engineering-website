@@ -1,14 +1,15 @@
 /*
- * Brawn Engineering Services — enquiry endpoint
+ * Brawn Engineering Services - enquiry endpoint
  *
  * Receives a quote/contact enquiry, sends a branded HTML email via Resend,
  * and posts a short notification to WhatsApp via the Meta Cloud API (optional).
  *
  * Env vars:
  *   RESEND_API_KEY           required
- *   ENQUIRY_FROM_EMAIL       e.g. "BRAWN ENGINEERING <website@brawnengineering.com>"
+ *   ENQUIRY_FROM_EMAIL       e.g. "BRAWN ENGINEERING <info@brawnengineering.com>"
  *   ENQUIRY_TO_EMAIL         default info@brawnengineering.com
  *   ENQUIRY_FALLBACK_EMAIL   optional interim recipient while Resend domain verifies
+ *   SITE_URL                 default https://brawnengineering.com
  *   WHATSAPP_ACCESS_TOKEN / WHATSAPP_PHONE_NUMBER_ID / WHATSAPP_TO_NUMBER (optional)
  */
 
@@ -38,75 +39,110 @@ function rateLimited(ip) {
 
 function isQuote(data) { return data.type === 'quote'; }
 
-function fields(data) {
+function buildText(data) {
   const quote = isQuote(data);
   return [
-    ['Full name', clean(data.name, 120)],
-    ['Organisation', clean(data.org, 120)],
-    ['Email', clean(data.email, 160)],
-    ['Phone / WhatsApp', clean(data.phone, 60)],
-    ['Service', clean(data.service, 120)],
-    ['Project type', clean(data.ptype, 80)],
-    ['Project location', clean(data.location, 160)],
-    ['Preferred contact', clean(data['contact-method'], 40)],
-    ['Attachment', clean(data.attachmentName, 160)],
-    ['Submitted', new Date().toUTCString()]
-  ].filter(([, value]) => value);
-}
-
-function buildText(data) {
-  const heading = `New ${isQuote(data) ? 'Quote Request' : 'Website Enquiry'} — BRAWN ENGINEERING SERVICES LIMITED`;
-  const lines = [heading, '', ...fields(data).map(([k, v]) => `${k}: ${v}`),
-    '', 'MESSAGE:', clean(isQuote(data) ? data.desc : data.message, 4000) || '—', ''];
-  return lines.join('\n');
+    quote ? 'New quote request' : 'New website enquiry',
+    'Brawn Engineering Services Limited',
+    '',
+    `Name: ${clean(data.name, 120)}`,
+    `Email: ${clean(data.email, 160)}`,
+    `Phone / WhatsApp: ${clean(data.phone, 60)}`,
+    `Service: ${clean(data.service, 120) || 'Not specified'}`,
+    `Project type: ${clean(data.ptype, 80) || 'Not specified'}`,
+    `Location: ${clean(data.location, 160) || 'Not specified'}`,
+    `Preferred contact: ${clean(data['contact-method'], 40) || 'Any'}`,
+    `Attachment: ${clean(data.attachmentName, 160) || 'None'}`,
+    '',
+    'Message:',
+    clean(quote ? data.desc : data.message, 4000) || '-',
+    '',
+    `Received ${new Date().toUTCString()} via brawnengineering.com`
+  ].join('\n');
 }
 
 function buildEmailHtml(data) {
+  const base = (process.env.SITE_URL || 'https://brawnengineering.com').replace(/\/$/, '');
   const quote = isQuote(data);
-  const heading = quote ? 'New Quote Request' : 'New Website Enquiry';
-  const sub = quote
-    ? 'A client has requested a quotation through the Brawn Engineering website.'
-    : 'A client has sent an enquiry through the Brawn Engineering website.';
-  const message = clean(quote ? data.desc : data.message, 4000) || '—';
-
-  const rows = fields(data).map(([label, value], i) => `
-    <tr>
-      <td style="padding:10px 14px;background:${i % 2 ? '#FAF7F0' : '#FFFFFF'};border-bottom:1px solid #E9E2F5;font:600 11px Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1A0F57;width:35%;">${esc(label)}</td>
-      <td style="padding:10px 14px;background:${i % 2 ? '#FAF7F0' : '#FFFFFF'};border-bottom:1px solid #E9E2F5;font:14px Arial,Helvetica,sans-serif;color:#100746;">${esc(value)}</td>
-    </tr>`).join('');
+  const heading = quote ? 'Quote request' : 'Website enquiry';
+  const message = clean(quote ? data.desc : data.message, 4000) || 'No additional message provided.';
+  const pattern = `${base}/assets/pattern-tile.png`;
+  const logo = `${base}/assets/logo-white.png`;
+  const blueBand = `background-color:#1A0F57;background-image:url('${pattern}');background-repeat:repeat;background-size:600px 600px;`;
+  const deepBand = `background-color:#100746;background-image:url('${pattern}');background-repeat:repeat;background-size:600px 600px;`;
+  const lbl = 'font:600 11px Arial,Helvetica,sans-serif;letter-spacing:.09em;color:#6E628E;text-transform:uppercase;';
+  const val = 'margin-top:6px;font:16px/1.4 Arial,Helvetica,sans-serif;color:#100746;';
 
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>${esc(heading)}</title></head>
-<body style="margin:0;padding:0;background:#F2EFFA;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F2EFFA;padding:28px 12px;">
-<tr><td align="center">
-  <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#FFFFFF;border:1px solid #E2DCF2;">
-    <tr><td style="background:#F3A71F;height:6px;font-size:0;line-height:0;">&nbsp;</td></tr>
-    <tr><td style="background:#1A0F57;padding:28px 34px;">
-      <div style="font:700 34px Georgia,'Times New Roman',serif;color:#FFFFFF;letter-spacing:.04em;">BRAWN</div>
-      <div style="font:700 12px Arial,Helvetica,sans-serif;color:#F3A71F;letter-spacing:.22em;margin-top:4px;">ENGINEERING SERVICES LIMITED</div>
-      <div style="font:italic 13px Georgia,serif;color:#F6ECA4;margin-top:12px;">Engineering Reliable Solutions. Building Lasting Value.</div>
+<body style="margin:0;padding:0;background:#F3F1F8;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3F1F8;">
+<tr><td align="center" style="padding:36px 16px;">
+  <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#FFFFFF;border:1px solid #E6E1F0;">
+
+    <tr><td style="${blueBand}padding:36px 40px 34px;">
+      <img src="${logo}" width="190" alt="Brawn Engineering Services" style="display:block;width:190px;max-width:100%;height:auto;border:0;">
+      <div style="height:4px;width:44px;background:#F3A71F;margin-top:22px;font-size:0;line-height:0;">&nbsp;</div>
     </td></tr>
-    <tr><td style="padding:32px 34px 20px;">
-      <div style="font:700 24px Georgia,'Times New Roman',serif;color:#100746;">${esc(heading)}</div>
-      <div style="font:14px Arial,Helvetica,sans-serif;color:#4A3F6B;margin-top:8px;">${esc(sub)}</div>
-      <div style="height:3px;width:56px;background:#F3A71F;margin:20px 0 24px;font-size:0;line-height:0;">&nbsp;</div>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #E9E2F5;">${rows}</table>
-      <div style="font:700 11px Arial,Helvetica,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9A6200;margin:28px 0 10px;">Message / Project Details</div>
-      <div style="background:#FAF7F0;border-left:4px solid #F3A71F;padding:16px 18px;font:14px/1.7 Arial,Helvetica,sans-serif;color:#100746;white-space:pre-wrap;">${esc(message)}</div>
-      <div style="margin-top:26px;">
-        <a href="https://wa.me/2348116981422" style="display:inline-block;background:#F3A71F;color:#100746;text-decoration:none;padding:12px 22px;border-radius:999px;font:700 12px Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;">Reply on WhatsApp</a>
+
+    <tr><td style="padding:40px 40px 26px;">
+      <p style="margin:0 0 10px;font:700 11px Arial,Helvetica,sans-serif;letter-spacing:.16em;color:#6E628E;text-transform:uppercase;">New website enquiry</p>
+      <h1 style="margin:0;font:700 30px Georgia,'Times New Roman',serif;color:#100746;line-height:1.25;">${esc(heading)}</h1>
+      <p style="margin:14px 0 0;font:15px/1.75 Arial,Helvetica,sans-serif;color:#4A3F6B;">A client has reached out through the Brawn Engineering website. Here is what they sent.</p>
+    </td></tr>
+
+    <tr><td style="padding:0 40px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+        <tr>
+          <td width="50%" style="padding:16px 16px 18px 0;border-top:1px solid #EAE5F4;vertical-align:top;">
+            <div style="${lbl}">Name</div>
+            <div style="${val}">${esc(data.name)}</div>
+          </td>
+          <td width="50%" style="padding:16px 0 18px 16px;border-top:1px solid #EAE5F4;vertical-align:top;">
+            <div style="${lbl}">Phone or WhatsApp</div>
+            <div style="${val}">${esc(data.phone)}</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:16px 16px 18px 0;border-top:1px solid #EAE5F4;vertical-align:top;">
+            <div style="${lbl}">Email</div>
+            <div style="${val}"><a href="mailto:${esc(data.email)}" style="color:#100746;text-decoration:underline;">${esc(data.email)}</a></div>
+          </td>
+          <td style="padding:16px 0 18px 16px;border-top:1px solid #EAE5F4;vertical-align:top;">
+            <div style="${lbl}">Preferred contact</div>
+            <div style="${val}">${esc(data['contact-method']) || 'Any'}</div>
+          </td>
+        </tr>
+      </table>
+    </td></tr>
+
+    <tr><td style="padding:22px 40px 0;">
+      <p style="margin:0;font:14px/2 Arial,Helvetica,sans-serif;color:#4A3F6B;">
+        <strong style="color:#100746;">Service:</strong> ${esc(data.service) || 'Not specified'}<br>
+        <strong style="color:#100746;">Project type:</strong> ${esc(data.ptype) || 'Not specified'}<br>
+        <strong style="color:#100746;">Location:</strong> ${esc(data.location) || 'Not specified'}${clean(data.attachmentName) ? '<br><strong style="color:#100746;">Attachment:</strong> ' + esc(data.attachmentName) : ''}
+      </p>
+    </td></tr>
+
+    <tr><td style="padding:24px 40px 40px;">
+      <div style="background:#FAF7F0;border-left:3px solid #F3A71F;padding:22px 24px;">
+        <div style="${lbl} margin-bottom:10px;">Their message</div>
+        <div style="font:15px/1.8 Arial,Helvetica,sans-serif;color:#100746;white-space:pre-wrap;">${esc(message)}</div>
       </div>
+      <p style="margin:26px 0 0;font:14px/1.7 Arial,Helvetica,sans-serif;color:#4A3F6B;">Simply reply to this email to reach ${esc(data.name)}, or send a quick WhatsApp message.</p>
+      <a href="https://wa.me/2348116981422" style="display:inline-block;margin-top:18px;background:#F3A71F;color:#100746;text-decoration:none;padding:13px 26px;border-radius:999px;font:700 12px Arial,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;">Reply on WhatsApp</a>
     </td></tr>
-    <tr><td style="background:#100746;padding:24px 34px;">
-      <div style="font:700 13px Arial,Helvetica,sans-serif;color:#F3A71F;letter-spacing:.1em;">BRAWN ENGINEERING SERVICES LIMITED</div>
-      <div style="font:12px/1.8 Arial,Helvetica,sans-serif;color:#D9D3EC;margin-top:8px;">
-        08116981422 · 07042014406 &nbsp;|&nbsp; info@brawnengineering.com<br>
-        Akure, Ondo State · Lagos State · Nationwide<br>
-        <a href="https://www.tiktok.com/@adebrown380" style="color:#F6ECA4;text-decoration:none;">TikTok: @adebrown380</a>
+
+    <tr><td style="${deepBand}padding:30px 40px 32px;">
+      <div style="font:700 12px Arial,Helvetica,sans-serif;letter-spacing:.14em;color:#F3A71F;">BRAWN ENGINEERING SERVICES LIMITED</div>
+      <div style="margin-top:10px;font:13px/1.9 Arial,Helvetica,sans-serif;color:#E5DFF4;">
+        08116981422 · 07042014406<br>
+        info@brawnengineering.com<br>
+        Akure, Ondo State · Lagos State · Nationwide
       </div>
-      <div style="font:11px Arial,Helvetica,sans-serif;color:#8E86AF;margin-top:12px;">This message was generated from the enquiry form at brawnengineering.com.</div>
+      <div style="margin-top:14px;font:11px Arial,Helvetica,sans-serif;color:#A79FD0;">Received via the enquiry form at brawnengineering.com</div>
     </td></tr>
+
   </table>
 </td></tr>
 </table>
@@ -134,7 +170,7 @@ async function sendEmail(data, text) {
     from,
     to: [to],
     reply_to: clean(data.email, 160),
-    subject: `New ${isQuote(data) ? 'Quote Request' : 'Enquiry'} — BRAWN ENGINEERING`,
+    subject: `New ${isQuote(data) ? 'Quote Request' : 'Enquiry'} - BRAWN ENGINEERING`,
     text,
     html: buildEmailHtml(data)
   };
@@ -142,11 +178,9 @@ async function sendEmail(data, text) {
   let result = await postEmail(payload, key);
   if (result.ok) return { deliveredTo: to };
 
-  // While brawnengineering.com is unverified in Resend, the test sender can only
-  // deliver to the account address. Use the interim fallback if configured.
   const isTestRestriction = result.status === 403 && /testing emails/i.test(result.text);
   if (isTestRestriction && fallback && fallback !== to) {
-    console.warn('Resend test-domain restriction — delivering interim copy to fallback address.');
+    console.warn('Resend test-domain restriction - delivering interim copy to fallback address.');
     result = await postEmail({ ...payload, to: [fallback] }, key);
     if (result.ok) return { deliveredTo: fallback };
   }
@@ -159,7 +193,7 @@ async function sendWhatsApp(text) {
   const to = process.env.WHATSAPP_TO_NUMBER || '2348116981422';
   if (!token || !phoneId) return 'skipped';
 
-  const summary = text.length > 3800 ? text.slice(0, 3800) + '\n…(truncated)' : text;
+  const summary = text.length > 3800 ? text.slice(0, 3800) + '\n...(truncated)' : text;
   const res = await fetch(`https://graph.facebook.com/v21.0/${phoneId}/messages`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
