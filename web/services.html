@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Montserrat:ital,wght@0,300;0,400;0,600;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/tokens.css?v=10"><link rel="stylesheet" href="assets/site.css?v=10">
+<link rel="stylesheet" href="assets/tokens.css?v=10"><link rel="stylesheet" href="assets/site.css?v=11">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -43,56 +43,139 @@
     </div>
   </section>
 
-  <section class="section surface--light on-light">
+  <section class="section section--compact surface--light on-light">
     <div class="container">
-      <div class="service-block">
-        <h3><span class="idx">A · MECHANICAL &amp; PLUMBING ENGINEERING</span></h3>
-        <div class="service-layout"><ul class="triangle-list" style="columns:2; column-gap:var(--s-16); line-height:2.1;">
-          <li>Plumbing system design and installation.</li><li>Water supply and distribution systems.</li>
-          <li>Soil, waste and drainage systems.</li><li>Hot and cold water installations.</li>
-          <li>Pumping and water pressure systems.</li><li>Plumbing maintenance and repairs.</li>
-          <li>Mechanical services for residential and commercial buildings.</li>
-        </ul><figure class="service-figure"><img src="assets/plumbing.jpeg" alt="Bathroom plumbing and shower installation completed by Brawn Engineering Services" loading="lazy"></figure></div>
-      </div>
-      <div class="service-block">
-        <h3><span class="idx">B · MEP DESIGN &amp; BUILDING SERVICES</span></h3>
-        <div class="service-layout"><ul class="triangle-list" style="columns:2; column-gap:var(--s-16); line-height:2.1;">
-          <li>Mechanical, Electrical and Plumbing (MEP) drawings.</li><li>HVAC system design and installation.</li>
-          <li>Ventilation and air-conditioning systems.</li><li>Building services coordination.</li>
-          <li>Technical drawings and engineering documentation.</li><li>Site supervision and technical consultation.</li>
-        </ul><figure class="service-figure"><img src="https://images.pexels.com/photos/8470810/pexels-photo-8470810.jpeg?auto=compress&cs=tinysrgb&w=900" alt="MEP drawings and engineering blueprint design workspace" loading="lazy"></figure></div>
-      </div>
-      <div class="service-block">
-        <h3><span class="idx">C · SWIMMING POOL CONSTRUCTION &amp; INSTALLATION</span></h3>
-        <div class="service-layout"><ul class="triangle-list" style="columns:2; column-gap:var(--s-16); line-height:2.1;">
-          <li>Swimming pool design and construction.</li><li>Movable and prefabricated swimming pool installation.</li>
-          <li>Swimming pool plumbing and pipework.</li><li>Filtration and circulation systems.</li>
-          <li>Swimming pool equipment installation.</li><li>Pool maintenance and repairs.</li>
-        </ul><figure class="service-figure"><img src="assets/swimming-pool.jpeg" alt="Completed swimming pool constructed by Brawn Engineering Services" loading="lazy"></figure></div>
-      </div>
-      <div class="service-block">
-        <h3><span class="idx">D · WATER TREATMENT SYSTEMS</span></h3>
-        <div class="service-layout"><ul class="triangle-list" style="columns:2; column-gap:var(--s-16); line-height:2.1;">
-          <li>Water treatment plant design and installation.</li><li>Water filtration systems.</li>
-          <li>Water storage and distribution systems.</li><li>Water pumping solutions.</li>
-          <li>Water treatment plant maintenance.</li>
-        </ul><figure class="service-figure"><img src="assets/water-treatment.jpeg" alt="Brawn water treatment plant installation with filtration vessels and pumping system" loading="lazy"></figure></div>
-      </div>
-      <div class="service-block">
-        <h3><span class="idx">E · BIODIGESTER &amp; WASTEWATER SYSTEMS</span></h3>
-        <div class="service-layout"><ul class="triangle-list" style="columns:2; column-gap:var(--s-16); line-height:2.1;">
-          <li>Biodigester system design and installation.</li><li>Wastewater management solutions.</li>
-          <li>Sewage treatment systems.</li><li>Underground drainage systems.</li>
-          <li>Installation and maintenance of wastewater systems.</li>
-        </ul><figure class="service-figure"><img src="assets/biodigester.jpeg" alt="Underground biodigester tank under construction by Brawn Engineering Services" loading="lazy"></figure></div>
-      </div>
-      <div class="service-block">
-        <h3><span class="idx">F · ENGINEERING DESIGN &amp; CONSTRUCTION</span></h3>
-        <div class="service-layout"><ul class="triangle-list" style="columns:2; column-gap:var(--s-16); line-height:2.1;">
-          <li>Engineering consultation.</li><li>Technical drawings and documentation.</li>
-          <li>Construction and installation supervision.</li><li>Project planning and execution.</li>
-          <li>Engineering material specifications and estimates.</li>
-        </ul><figure class="service-figure"><img src="assets/design.jpeg" alt="Brawn engineering design drawing for a water treatment plant and pumping system" loading="lazy" style="object-fit:contain;background:#FFFFFF;"></figure></div>
+      <div class="services-stack">
+        <article class="service-panel">
+          <div class="service-panel__head">
+            <span class="service-panel__code">A</span>
+            <div>
+              <h3>Mechanical and Plumbing Engineering</h3>
+              <p class="service-panel__summary">Water supply, drainage, hot and cold systems, pumping and ongoing maintenance.</p>
+            </div>
+          </div>
+          <div class="service-panel__body">
+            <ul class="triangle-list service-panel__list">
+            <li>Plumbing system design and installation.</li>
+            <li>Water supply and distribution systems.</li>
+            <li>Soil, waste and drainage systems.</li>
+            <li>Hot and cold water installations.</li>
+            <li>Pumping and water pressure systems.</li>
+            <li>Plumbing maintenance and repairs.</li>
+            <li>Mechanical services for residential and commercial buildings.</li>
+            </ul>
+            <div class="service-panel__media">
+              <img class="service-panel__img" src="assets/plumbing.jpeg" alt="Bathroom plumbing and shower installation completed by Brawn Engineering Services" loading="lazy">
+            </div>
+          </div>
+        </article>
+        <article class="service-panel">
+          <div class="service-panel__head">
+            <span class="service-panel__code">B</span>
+            <div>
+              <h3>MEP Design and Building Services</h3>
+              <p class="service-panel__summary">Coordinated drawings, HVAC and ventilation, technical documentation and site supervision.</p>
+            </div>
+          </div>
+          <div class="service-panel__body">
+            <ul class="triangle-list service-panel__list">
+            <li>Mechanical, Electrical and Plumbing (MEP) drawings.</li>
+            <li>HVAC system design and installation.</li>
+            <li>Ventilation and air-conditioning systems.</li>
+            <li>Building services coordination.</li>
+            <li>Technical drawings and engineering documentation.</li>
+            <li>Site supervision and technical consultation.</li>
+            </ul>
+            <div class="service-panel__media">
+              <img class="service-panel__img" src="https://images.pexels.com/photos/8470810/pexels-photo-8470810.jpeg?auto=compress&cs=tinysrgb&w=900" alt="MEP drawings and engineering blueprint design workspace" loading="lazy">
+            </div>
+          </div>
+        </article>
+        <article class="service-panel">
+          <div class="service-panel__head">
+            <span class="service-panel__code">C</span>
+            <div>
+              <h3>Swimming Pool Construction and Installation</h3>
+              <p class="service-panel__summary">Design, construction, movable and prefabricated pools, filtration and equipment.</p>
+            </div>
+          </div>
+          <div class="service-panel__body">
+            <ul class="triangle-list service-panel__list">
+            <li>Swimming pool design and construction.</li>
+            <li>Movable and prefabricated swimming pool installation.</li>
+            <li>Swimming pool plumbing and pipework.</li>
+            <li>Filtration and circulation systems.</li>
+            <li>Swimming pool equipment installation.</li>
+            <li>Pool maintenance and repairs.</li>
+            </ul>
+            <div class="service-panel__media">
+              <img class="service-panel__img" src="assets/swimming-pool.jpeg" alt="Completed swimming pool constructed by Brawn Engineering Services" loading="lazy">
+            </div>
+          </div>
+        </article>
+        <article class="service-panel">
+          <div class="service-panel__head">
+            <span class="service-panel__code">D</span>
+            <div>
+              <h3>Water Treatment Systems</h3>
+              <p class="service-panel__summary">Treatment plant design, filtration, storage, pumping and plant maintenance.</p>
+            </div>
+          </div>
+          <div class="service-panel__body">
+            <ul class="triangle-list service-panel__list">
+            <li>Water treatment plant design and installation.</li>
+            <li>Water filtration systems.</li>
+            <li>Water storage and distribution systems.</li>
+            <li>Water pumping solutions.</li>
+            <li>Water treatment plant maintenance.</li>
+            </ul>
+            <div class="service-panel__media">
+              <img class="service-panel__img" src="assets/water-treatment.jpeg" alt="Brawn water treatment plant installation with filtration vessels and pumping system" loading="lazy">
+            </div>
+          </div>
+        </article>
+        <article class="service-panel">
+          <div class="service-panel__head">
+            <span class="service-panel__code">E</span>
+            <div>
+              <h3>Biodigester and Wastewater Systems</h3>
+              <p class="service-panel__summary">Biodigester systems, sewage treatment and underground drainage solutions.</p>
+            </div>
+          </div>
+          <div class="service-panel__body">
+            <ul class="triangle-list service-panel__list">
+            <li>Biodigester system design and installation.</li>
+            <li>Wastewater management solutions.</li>
+            <li>Sewage treatment systems.</li>
+            <li>Underground drainage systems.</li>
+            <li>Installation and maintenance of wastewater systems.</li>
+            </ul>
+            <div class="service-panel__media">
+              <img class="service-panel__img" src="assets/biodigester.jpeg" alt="Underground biodigester tank under construction by Brawn Engineering Services" loading="lazy">
+            </div>
+          </div>
+        </article>
+        <article class="service-panel">
+          <div class="service-panel__head">
+            <span class="service-panel__code">F</span>
+            <div>
+              <h3>Engineering Design and Construction</h3>
+              <p class="service-panel__summary">Consultation, drawings, estimates, planning, execution and supervision.</p>
+            </div>
+          </div>
+          <div class="service-panel__body">
+            <ul class="triangle-list service-panel__list">
+            <li>Engineering consultation.</li>
+            <li>Technical drawings and documentation.</li>
+            <li>Construction and installation supervision.</li>
+            <li>Project planning and execution.</li>
+            <li>Engineering material specifications and estimates.</li>
+            </ul>
+            <div class="service-panel__media">
+              <img class="service-panel__img service-panel__img--drawing" src="assets/design.jpeg" alt="Brawn engineering design drawing for a water treatment plant and pumping system" loading="lazy">
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
