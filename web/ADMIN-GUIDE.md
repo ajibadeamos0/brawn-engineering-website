@@ -5,7 +5,10 @@ in `web/data/site-content.json`. Changes are published as a single commit to Git
 automatically triggers a Vercel deployment.
 
 ## Open the dashboard
-Visit **https://brawnengineering.com/admin**
+Visit **https://brawnengineering.com/admin**. You will be redirected to **/login** and must
+enter the admin password. A signed, HTTP-only session cookie keeps you signed in for 8 hours;
+use **Sign out** when done. The password and session secret are stored as Vercel environment
+variables (`ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET`).
 
 ## One-time GitHub setup
 1. In GitHub, go to **Settings → Developer settings → Personal access tokens → Tokens (classic)**.
@@ -20,7 +23,10 @@ Visit **https://brawnengineering.com/admin**
 - **Home Hero:** eyebrow, headline, lead text, buttons, framed image and frame labels.
 - **Services:** add, edit, reorder or delete services. Bullets are one per line. The Home
   service cards stay in sync automatically.
-- **Projects:** edit the gallery and intro. The first 3 images also feed the Home teaser.
+- **Projects:** blog-style articles. Each project has a title, slug, category, optional
+  location/date, excerpt, featured image, full article body and a "Read more" link. Publishing
+  automatically generates the project detail page at `/projects/<slug>` and updates the Home
+  teaser with the first 3 images.
 - **Team:** section image/intro, plus optional member cards.
 - **Home & CTAs, Page Heroes, SEO:** headings, intro copy, page titles and meta descriptions.
 - **Page Sections:** direct HTML editor for any other section (About body, Quote form area,

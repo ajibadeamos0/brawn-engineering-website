@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Sign In - Brawn Engineering Services</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Montserrat:ital,wght@0,300;0,400;0,600;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/site.css">
+<style>
+  body.login-page { background:#1A0F57; background-image:url('assets/flyer-hero.svg'); background-size:cover; background-position:center; min-height:100vh; display:grid; place-items:center; padding:1.5rem; }
+  .login-box { width:min(440px,100%); background:#FFFFFF; border:1px solid rgba(16,7,70,.2); border-radius:16px; box-shadow:0 26px 64px rgba(8,3,46,.5); overflow:hidden; }
+  .login-box__top { background:#1A0F57; background-image:url('assets/flyer-tile.svg'); background-size:600px; padding:1.75rem 2rem 1.5rem; border-bottom:4px solid #F3A71F; }
+  .login-box__top img { width:140px; display:block; }
+  .login-box__top h1 { font-family:var(--font-display); color:#FFFFFF; font-size:1.7rem; margin:1rem 0 0; }
+  .login-box__top p { color:#F6ECA4; font-size:0.82rem; margin:0.35rem 0 0; }
+  .login-box__body { padding:2rem; }
+  .login-field { display:grid; gap:0.4rem; margin-bottom:1rem; }
+  .login-field label { font-size:0.78rem; font-weight:700; color:#1A0F57; }
+  .login-field input { width:100%; padding:0.75rem 0.9rem; border:1px solid rgba(16,7,70,.24); border-radius:8px; font:400 0.95rem var(--font-sans); color:#100746; }
+  .login-field input:focus { outline:none; border-color:#F3A71F; box-shadow:0 0 0 3px rgba(243,167,31,.18); }
+  .login-btn { width:100%; border:0; border-radius:999px; padding:0.85rem; background:#F3A71F; color:#100746; font:800 0.8rem var(--font-sans); letter-spacing:.08em; text-transform:uppercase; cursor:pointer; }
+  .login-btn:disabled { opacity:.6; cursor:not-allowed; }
+  .login-error { color:#B42318; font-size:0.85rem; margin:0.75rem 0 0; min-height:1.2em; }
+  .login-foot { margin-top:1.25rem; text-align:center; font-size:0.78rem; color:#6E628E; }
+  .login-foot a { color:#1A0F57; }
+</style>
+</head>
+<body class="login-page">
+  <div class="login-box">
+    <div class="login-box__top">
+      <img src="assets/brawn-logo-white.svg" alt="Brawn Engineering Services">
+      <h1>Website Studio</h1>
+      <p>Admin sign in</p>
+    </div>
+    <div class="login-box__body">
+      <form id="login-form">
+        <div class="login-field"><label for="pass">Admin password</label><input id="pass" name="password" type="password" autocomplete="current-password" required autofocus placeholder="Enter password"></div>
+        <button class="login-btn" id="login-btn" type="submit">Sign in</button>
+        <p class="login-error" id="login-error" role="alert"></p>
+      </form>
+      <p class="login-foot"><a href="/">← Back to website</a></p>
+    </div>
+  </div>
+<script>
+(function(){
+  var f=document.getElementById('login-form'), btn=document.getElementById('login-btn'), err=document.getElementById('login-error');
+  f.addEventListener('submit', async function(e){
+    e.preventDefault(); btn.disabled=true; btn.textContent='Signing in...'; err.textContent='';
+    try {
+      var r=await fetch('/api/admin/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('pass').value})});
+      var d=await r.json().catch(function(){return {}});
+      if(!r.ok) throw new Error(d.error||'Sign in failed.');
+      var next=new URLSearchParams(location.search).get('next');
+      location.href=(next&&next.startsWith('/'))?next:'/admin';
+    } catch(ex){ err.textContent=ex.message; btn.disabled=false; btn.textContent='Sign in'; }
+  });
+})();
+</script>
+</body>
+</html>

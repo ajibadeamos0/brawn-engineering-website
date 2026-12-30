@@ -8,6 +8,7 @@
     { "source": "/request-a-quote", "destination": "/quote.html" },
     { "source": "/quote", "destination": "/quote.html" },
     { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/login", "destination": "/login.html" },
     { "source": "/contact", "destination": "/contact.html" },
     { "source": "/privacy-policy", "destination": "/privacy-policy.html" }
   ],

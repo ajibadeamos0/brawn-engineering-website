@@ -165,17 +165,7 @@
         '    </div>\n  </section>';
     },
     PROJECTS_GALLERY: function (c) {
-      var p = c.projects;
-      return '<section class="section surface--light on-light">\n' +
-        '    <div class="container">\n' +
-        '      <div class="section-head">\n' +
-        '        <span class="pill-label">Project gallery:</span>\n' +
-        '        <p class="lead" style="margin-top:var(--s-6);">' + esc(p.intro) + '</p>\n' +
-        '      </div>\n' +
-        '      <div class="grid grid--3 photo-gallery">\n' +
-        p.items.map(function (i) {
-          return '<article class="media"><img src="' + attr(i.image) + '" alt="' + attr(i.alt) + '" loading="lazy"></article>';
-        }).join('\n') + '\n      </div>\n    </div>\n  </section>';
+      return blogListing(c);
     },
     PROJECTS_CTA: function (c) {
       var x = c.cta.projects;
@@ -186,6 +176,87 @@
         '    </div>\n  </section>\n';
     }
   };
+
+  function abs(src) {
+    return String(src || '').replace(/(^|["'(])assets\//g, '$1/assets/');
+  }
+
+  function blogCard(item) {
+    var meta = [item.category, item.location, item.date].filter(Boolean).map(esc).join(' · ');
+    return '<article class="blog-card" data-category="' + attr(item.category || '') + '">\n' +
+      '  <div class="blog-card__media">\n' +
+      '    <img src="' + attr(item.image) + '" alt="' + attr(item.alt || item.title) + '" loading="lazy">\n' +
+      '    <span class="blog-card__tag">' + esc(item.category || 'Project') + '</span>\n' +
+      '  </div>\n' +
+      '  <div class="blog-card__body">\n' +
+      '    <div class="blog-meta">' + meta + '</div>\n' +
+      '    <h2 class="blog-card__title"><a href="/projects/' + attr(item.slug) + '">' + esc(item.title) + '</a></h2>\n' +
+      '    <p class="blog-card__excerpt">' + esc(item.excerpt) + '</p>\n' +
+      '    <a class="blog-card__more" href="/projects/' + attr(item.slug) + '">Read more <span aria-hidden="true">→</span></a>\n' +
+      '  </div>\n</article>';
+  }
+
+  function blogListing(c) {
+    var items = c.projects.items || [];
+    var cats = [];
+    items.forEach(function (i) { if (i.category && cats.indexOf(i.category) === -1) cats.push(i.category); });
+    var filters = '<button class="blog-filter is-active" data-filter="all">All projects</button>' +
+      cats.map(function (cat) { return '<button class="blog-filter" data-filter="' + attr(cat) + '">' + esc(cat) + '</button>'; }).join('');
+    return '<section class="section surface--light on-light">\n' +
+      '    <div class="container">\n' +
+      '      <div class="section-head">\n' +
+      '        <span class="pill-label">Project gallery:</span>\n' +
+      '        <p class="lead" style="margin-top:var(--s-6);">' + esc(c.projects.intro) + '</p>\n' +
+      '      </div>\n' +
+      '      <div class="blog-toolbar">\n' +
+      '        <div class="blog-filters" id="blog-filters">' + filters + '</div>\n' +
+      '        <span class="blog-count" id="blog-count">' + items.length + ' articles</span>\n' +
+      '      </div>\n' +
+      '      <div class="blog-grid" id="blog-grid">\n' + items.map(blogCard).join('\n') + '\n      </div>\n' +
+      '    </div>\n  </section>\n' +
+      '<script>(function(){var f=document.getElementById("blog-filters");if(!f)return;f.addEventListener("click",function(e){var b=e.target.closest("[data-filter]");if(!b)return;f.querySelectorAll(".blog-filter").forEach(function(x){x.classList.toggle("is-active",x===b)});var v=b.dataset.filter,shown=0;document.querySelectorAll("#blog-grid .blog-card").forEach(function(c){var ok=v==="all"||c.dataset.category===v;c.style.display=ok?"":"none";if(ok)shown++});var n=document.getElementById("blog-count");if(n)n.textContent=shown+" article"+(shown===1?"":"s");});})();</script>';
+  }
+
+  function renderProjectDetail(item, c, all) {
+    var rb = c.rawBlocks['projects.html'] || {};
+    var head = abs(rb.HEADER || generators.HEADER(c, '/projects'));
+    var foot = abs(rb.FOOTER || generators.FOOTER(c));
+    var fab = abs(rb.FAB || generators.FAB(c));
+    var cta = abs(rb.PROJECTS_CTA || generators.PROJECTS_CTA(c));
+    var related = (all || []).filter(function (x) { return x.slug !== item.slug; }).slice(0, 2);
+    var meta = [item.category, item.location, item.date].filter(Boolean).map(esc).join(' · ');
+    var title = (item.title || 'Project') + ' - ' + c.site.name;
+    var desc = item.excerpt || '';
+    return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+      '<title>' + esc(title) + '</title>\n<meta name="description" content="' + attr(desc) + '">\n' +
+      '<link rel="canonical" href="https://brawnengineering.com/projects/' + attr(item.slug) + '">\n' +
+      '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">\n' +
+      '<meta property="og:type" content="article">\n<meta property="og:title" content="' + attr(title) + '">\n' +
+      '<meta property="og:description" content="' + attr(desc) + '">\n' +
+      '<meta property="og:image" content="https://brawnengineering.com' + abs(item.image).replace(/^\/assets/, '/assets') + '">\n' +
+      '<meta name="twitter:card" content="summary_large_image">\n' +
+      '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
+      '<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Montserrat:ital,wght@0,300;0,400;0,600;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">\n' +
+      '<link rel="stylesheet" href="/assets/tokens.css"><link rel="stylesheet" href="/assets/site.css">\n</head>\n<body>\n' +
+      '<a class="skip-link" href="#main">Skip to content</a>\n' + head + '\n' +
+      '<main id="main">\n' +
+      '<section class="hero hero--compact topo-hero article-hero">\n  <div class="container">\n' +
+      '    <span class="pill-label">' + esc(item.category || 'Project') + ':</span>\n' +
+      '    <h1 class="display-l">' + esc(item.title) + '</h1>\n' +
+      '    <div class="article-hero__meta"><span>' + esc(meta || 'Brawn Engineering Services') + '</span><span><a href="/projects" style="color:#F6ECA4;text-decoration:underline;">All projects</a></span></div>\n' +
+      '  </div>\n</section>\n' +
+      '<section class="article-section surface--light on-light">\n  <div class="container">\n    <div class="article-wrap">\n' +
+      '      <a class="article-back" href="/projects">← Back to all projects</a>\n' +
+      '      <div class="article-feature"><img src="' + attr(abs(item.image)) + '" alt="' + attr(item.alt || item.title) + '"></div>\n' +
+      '      <p class="lead" style="font-weight:var(--fw-medium);color:var(--ink);">' + esc(item.excerpt) + '</p>\n' +
+      '      <div class="article-body">' + (item.body || '<p>Project details coming soon.</p>') + '</div>\n' +
+      '      <div style="margin-top:var(--s-12);padding-top:var(--s-8);border-top:1px solid var(--ink-40);">' +
+      '        <a class="btn btn--primary" href="/request-a-quote">Discuss a similar project</a>\n' +
+      '      </div>\n' +
+      '      ' + (related.length ? '<div class="related-grid">' + related.map(blogCard).join('\n') + '</div>' : '') + '\n' +
+      '    </div>\n  </div>\n</section>\n' + cta + '\n</main>\n' + foot + '\n' + fab + '\n' +
+      '<script src="/assets/site.js"></script>\n</body>\n</html>\n';
+  }
 
   function generate(name, c, active) {
     if (generators[name]) return generators[name](c, active);
@@ -222,7 +293,9 @@
     return out;
   }
 
-  var api = { generate: generate, renderPage: renderPage, renderAll: renderAll, generators: generators, esc: esc, attr: attr, tel: tel, wa: wa };
+  var api = { generate: generate, renderPage: renderPage, renderAll: renderAll,
+              renderProjectDetail: renderProjectDetail, blogListing: blogListing,
+              generators: generators, esc: esc, attr: attr, tel: tel, wa: wa };
   root.BrawnCMS = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

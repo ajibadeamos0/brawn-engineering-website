@@ -102,10 +102,15 @@
           ]) + mediaPicker() + '<div class="admin-actions"><button class="admin-btn" data-sync="services">Apply services</button></div>';
 
       case 'projects':
-        return '<h2>Projects</h2><p class="admin-help">Manage the project gallery. The first three also appear on the Home page.</p>' +
+        return '<h2>Projects</h2><p class="admin-help">Blog-style project articles. Each project gets its own detail page at /projects/your-slug.</p>' +
           '<div class="admin-field admin-field--full"><label>Projects intro</label><textarea data-path="projects.intro">' + esc(c.projects.intro) + '</textarea></div>' +
           listEditor('projects.items', 'Project', [
-            {label:'Image path or URL',key:'image'}, {label:'Alt text',key:'alt'}
+            {label:'Title',key:'title'}, {label:'URL slug (lowercase, hyphens)',key:'slug'},
+            {label:'Category',key:'category'}, {label:'Location (optional)',key:'location'},
+            {label:'Date (optional)',key:'date'},
+            {label:'Excerpt (shown on listing)',key:'excerpt',opts:{type:'textarea',full:true}},
+            {label:'Image path or URL',key:'image'}, {label:'Alt text',key:'alt'},
+            {label:'Full article (HTML allowed)',key:'body',opts:{type:'textarea',full:true}}
           ]) + mediaPicker() + '<div class="admin-actions"><button class="admin-btn" data-sync="projects">Apply projects</button></div>';
 
       case 'team':
@@ -258,7 +263,19 @@
 
   function generateFiles() {
     syncAll();
-    return CMS.renderAll(state.content, state.files);
+    var c = state.content;
+    if (c.rawBlocks['projects.html']) c.rawBlocks['projects.html'].PROJECTS_GALLERY = CMS.blogListing(c);
+    var out = CMS.renderAll(c, state.files);
+    c.projectPages = [];
+    (c.projects.items || []).forEach(function (item) {
+      var slug = String(item.slug || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '');
+      if (!slug) return;
+      item.slug = slug;
+      var key = 'projects/' + slug + '/index.html';
+      out[key] = CMS.renderProjectDetail(item, c, c.projects.items);
+      c.projectPages.push(key);
+    });
+    return out;
   }
 
   function b64(str) {
@@ -332,6 +349,12 @@
         var blob = await gh('/git/blobs', 'POST', { content: changes[i].content, encoding: 'base64' });
         treeItems.push({ path: changes[i].path, mode: '100644', type: 'blob', sha: blob.sha });
       }
+      var oldPages = state.content.oldProjectPages || state.content.projectPages || [];
+      var newPages = state.content.projectPages || [];
+      oldPages.forEach(function (p) {
+        if (newPages.indexOf(p) === -1) treeItems.push({ path: 'web/' + p, mode: '100644', type: 'blob', sha: null });
+      });
+      state.content.oldProjectPages = newPages.slice();
       var tree = await gh('/git/trees', 'POST', { base_tree: commit.tree.sha, tree: treeItems });
       var newCommit = await gh('/git/commits', 'POST', {
         message: 'Update website content via Website Studio',
@@ -372,7 +395,7 @@
         var path = add.dataset.add;
         var arr = get(path);
         var blank = path === 'services' ? { code: String.fromCharCode(65 + arr.length), title: 'New Service', summary: '', image: '', alt: '', drawing: false, items: ['New service item.'] }
-          : path === 'projects.items' ? { image: '', alt: 'New project photo' }
+          : path === 'projects.items' ? { slug: 'new-project-' + (arr.length + 1), title: 'New Project', category: 'General', location: '', date: '', excerpt: '', image: '', alt: '', body: '<p>Project details coming soon.</p>' }
           : { name: '', role: '', bio: '', image: '' };
         arr.push(blank); dirty(); renderTab(); return;
       }
@@ -397,6 +420,11 @@
       }
     });
 
+    var logout = el('btn-logout');
+    if (logout) logout.addEventListener('click', async function () {
+      await fetch('/api/admin/auth', { method: 'DELETE' });
+      location.replace('/login');
+    });
     el('btn-save').addEventListener('click', function () { saveDraft(); status('Draft saved locally'); });
     el('btn-preview').addEventListener('click', preview);
     el('btn-publish').addEventListener('click', function () {
@@ -410,6 +438,10 @@
   }
 
   async function init() {
+    try {
+      var auth = await (await fetch('/api/admin/auth')).json();
+      if (!auth.authenticated) { location.replace('/login?next=/admin'); return; }
+    } catch (e) { location.replace('/login?next=/admin'); return; }
     getAuth();
     try {
       state.content = JSON.parse(localStorage.getItem(STORE) || 'null');
