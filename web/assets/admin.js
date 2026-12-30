@@ -422,7 +422,7 @@
 
     var logout = el('btn-logout');
     if (logout) logout.addEventListener('click', async function () {
-      await fetch('/api/admin/auth', { method: 'DELETE' });
+      await fetch('/api/admin-auth', { method: 'DELETE' });
       location.replace('/login');
     });
     el('btn-save').addEventListener('click', function () { saveDraft(); status('Draft saved locally'); });
@@ -439,7 +439,7 @@
 
   async function init() {
     try {
-      var auth = await (await fetch('/api/admin/auth')).json();
+      var auth = await (await fetch('/api/admin-auth')).json();
       if (!auth.authenticated) { location.replace('/login?next=/admin'); return; }
     } catch (e) { location.replace('/login?next=/admin'); return; }
     getAuth();
