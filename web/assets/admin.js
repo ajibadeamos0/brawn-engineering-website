@@ -175,7 +175,7 @@
           field('GitHub Personal Access Token','auth.token',{type:'password',full:true}) +
           '</div>' +
           '<div class="admin-actions"><button class="admin-btn" id="btn-load-github">Load published content</button>' +
-          '<button class="admin-btn admin-btn--gold" id="btn-publish-2">Publish now</button></div>' +
+          '<button class="admin-btn admin-btn--gold" id="btn-publish-2">Publish</button></div>' +
           '<div class="admin-field admin-field--full" style="margin-top:1.5rem"><label>Activity log</label><div class="admin-log" id="publish-log">No activity yet.</div></div>';
     }
     return '';
@@ -305,12 +305,27 @@
     if (token) localStorage.setItem(AUTH, JSON.stringify(state.auth));
   }
 
+  function wait(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+
   async function gh(path, method, body) {
     var url = 'https://api.github.com/repos/' + state.auth.owner + '/' + state.auth.repo + path;
-    var r = await fetch(url, { method: method || 'GET', headers: authHeaders(), body: body ? JSON.stringify(body) : undefined });
-    var text = await r.text();
-    if (!r.ok) throw new Error('GitHub ' + r.status + ': ' + text.slice(0, 220));
-    return JSON.parse(text);
+    var lastErr;
+    for (var attempt = 1; attempt <= 3; attempt++) {
+      try {
+        var r = await fetch(url, {
+          method: method || 'GET', cache: 'no-store',
+          headers: authHeaders(), body: body ? JSON.stringify(body) : undefined
+        });
+        var text = await r.text();
+        if (!r.ok) throw new Error('GitHub ' + r.status + ': ' + text.slice(0, 220));
+        return JSON.parse(text);
+      } catch (e) {
+        lastErr = e;
+        if (e.message && e.message.indexOf('GitHub ') === 0) throw e;
+        if (attempt < 3) { log('Network retry ' + attempt + '/2...'); await wait(800 * attempt); }
+      }
+    }
+    throw new Error('Could not reach GitHub (' + (lastErr && lastErr.message) + '). Check your connection or token and try again.');
   }
 
   async function loadFromGitHub() {
@@ -330,6 +345,11 @@
   async function publish() {
     try {
       getAuth();
+      var tokenInput = document.getElementById('f_auth_token');
+      if (tokenInput && tokenInput.value.trim()) {
+        state.auth.token = tokenInput.value.trim();
+        localStorage.setItem(AUTH, JSON.stringify(state.auth));
+      }
       if (!state.auth.token) throw new Error('Enter your GitHub Personal Access Token in the Publish tab.');
       log('Generating pages...');
       var rendered = generateFiles();
